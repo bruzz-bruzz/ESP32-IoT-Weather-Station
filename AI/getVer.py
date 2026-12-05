@@ -7,6 +7,6 @@ def getVer():
     key = os.environ.get("supabaseKey")
     supabase = create_client(url, key)
     response = supabase.table("plantmodeldata").select("*").eq("id", 1).execute()
-    data = response.data
+    data = response.data[0]
     version = int(data.version)
     return version
