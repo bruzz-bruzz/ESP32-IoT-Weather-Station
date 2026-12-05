@@ -7,3 +7,5 @@ numpy
 scikit-learn
 dotenv
 requests
+pandas
+zoneinfo
