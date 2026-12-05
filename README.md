@@ -1,65 +1,55 @@
 # IoT Weather Station
-![IoT Weather Station](https://esp32-iot-weather-station.vercel.app/favicon.svg)
+[Link](https://esp32-iot-weather-station.vercel.app/)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tech Stack](https://img.shields.io/badge/Stack-React-blue.svg)](https://reactjs.org/)
-[![Backend](https://img.shields.io/badge/Backend-Express.js-green.svg)](https://expressjs.com/)
+![Build Status](https://img.shields.io/badge/status-active-brightgreen)
+![Language](https://img.shields.io/badge/language-TypeScript%20%7C%20Python%20%7C%20C%2B%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-The IoT Weather Station is a comprehensive project that monitors environmental conditions using an ESP32-based hardware setup. It captures data (temperature, humidity, pressure, light intensity, VOCs), stores it in a Supabase database, and presents real-time analytics through a responsive React dashboard. The system features machine learning capabilities to predict future weather patterns based on historical data.
+The IoT Weather Station is a comprehensive project that monitors environmental conditions using an ESP32-based hardware setup. It captures data (temperature, humidity, pressure, light, VOCs), stores it in a Supabase database, and presents real-time analytics through a responsive React dashboard. The system also features machine learning capabilities to predict future weather patterns based on historical data.
 
 ---
 
-## 🏗️ Project Structure
-
+## 🏗️ Project Architecture
 ```text
 .
-├── AI/                     # Machine Learning training & prediction API
-├── backend/                # Express API for data retrieval & storage
-├── ESP32/                  # Firmware & hardware design
-├── frontend/               # React + Vite dashboard
-└── docs/                   # Detailed documentation
+├── AI/                     # Machine Learning model training and inference
+├── backend/                # Express API for data retrieval and AI prediction
+├── ESP32/                  # Hardware design and firmware
+├── frontend/               # React + Vite dashboard for data visualization
+└── docs/                   # Detailed project documentation
 ```
 
 ---
 
-## 📋 Component Details
+## 🔍 Component Details
 
-### 🤖 AI Prediction Engine
-Predicts future weather patterns using historical sensor data.
-- **Key Features:** Trains `RandomForestRegressor` models on live data.
-- **Tech:** FastAPI, Scikit-Learn, Joblib.
-- [AI README](AI/README.md)
+### 🤖 AI Prediction Engine (`AI/`)
+This component uses historical sensor data to train machine learning models (`RandomForestRegressor`) and provides a FastAPI endpoint for predictions.
+- **Key Files**: `main.py` (FastAPI app), `builder.py` (Training script), `getData.py` (Data utility).
+- **Endpoint**: **POST** `/predict` (Requires API Token via Bearer auth for `/retrain`).
 
-### 🔌 Backend API
-Express.js API serving as the bridge between ESP32 and the dashboard.
-- **Key Features:** Data storage in Supabase, security (Helmet/CORS), rate limiting.
-- [Backend README](backend/README.md)
+### ⚙️ Backend API (`backend/`)
+An Express.js API that bridges the ESP32 sensors and the frontend dashboard using Supabase as the data store.
+- **Security**: Implements `helmet`, `CORS`, and rate limiting.
+- **Schema**: Expects `sensor` (real-time) and `sensorarchive` (historical) tables.
 
-### 💻 Frontend Dashboard
-A modern, responsive React-based interface.
-- **Key Features:** Real-time data visualization via `Chart.js`, sensor data tables, and AI prediction interface.
-- **Tech:** React, Vite, TypeScript, Tailwind CSS.
-- [Frontend README](frontend/README.md)
+### ⚛️ Frontend Dashboard (`frontend/`)
+A responsive React-based dashboard built with `Vite`, `TypeScript`, and `Tailwind CSS`.
+- **Visuals**: Uses `Chart.js` for interactive line graphs.
+- **Tech Stack**: React, Vite, Tailwind, Chart.js.
 
-### 🛠️ ESP32 Firmware
-Embedded firmware for environmental monitoring.
-- **Hardware:** ESP32, BMP280, SGP40, DHT11, HW-486.
-- **Logic:** Low-power design (deep sleep cycles).
-- [ESP32 README](ESP32/README.md)
+### 🔌 ESP32 Firmware (`ESP32/`)
+Hardware firmware designed for low-power IoT monitoring.
+- **Sensors**: BMP280, SGP40, DHT11, HW-486.
+- **Power Management**: Uses deep sleep cycles (configurable to 15 min intervals).
+- **Physical**: Enclosure designs (STL) included for 3D printing.
 
 ---
 
-## 📚 Documentation
+## 📖 Documentation
 - [API Documentation](docs/API.md)
 - [Environment Variables](docs/ENVIRONMENT_VARIABLES.md)
 - [Deployment Guide](docs/DEPLOYMENT.md)
 
----
-
-## 🚀 Setup & Running Locally
-1. Clone the repository: `git clone <repo-url>`
-2. Navigate to each directory (`AI`, `backend`, `frontend`) and run `npm install` (or `pip install -r requirements.txt` for AI).
-3. Configure the `.env` files based on `docs/ENVIRONMENT_VARIABLES.md`.
-4. Launch components individually:
-   - **Frontend/Backend:** `npm run dev`
-   - **AI API:** `uvicorn main:app --reload`
+## 🚀 Setup & Local Running
+Please refer to the `README.md` in each component directory (`AI/`, `backend/`, `frontend/`, `ESP32/`) for specific setup instructions. Ensure all required environment variables are configured as per `docs/ENVIRONMENT_VARIABLES.md`.
