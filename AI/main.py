@@ -78,7 +78,7 @@ def predict(data: PredictionInput, request: Request):
         prediction = request.app.state.temperatureModel.predict(input_data)
         return {'prediction': float(prediction[0])}
     elif data.type == 'light_intensity':
-        prediction = request.app.state.lightIntensityModel.predict(input_data)
+        prediction = np.expm1(request.app.state.lightIntensityModel.predict(input_data))
         return {'prediction': float(prediction[0])}
     else:
         raise HTTPException(status_code=400, detail="Invalid prediction type")

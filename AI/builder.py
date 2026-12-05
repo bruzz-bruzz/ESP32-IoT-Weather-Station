@@ -1,6 +1,7 @@
 def build():
     from getData import getData
     import joblib
+    import numpy as np
     from sklearn.metrics import root_mean_squared_error, r2_score, mean_absolute_error, mean_absolute_percentage_error
     from sklearn.ensemble import RandomForestRegressor  
     from sklearn.model_selection import train_test_split
@@ -49,6 +50,9 @@ def build():
         model.fit(xTrain,yTrain)
         print(f'{col} DONE. METRICS OBTAINED ON {len(xTrain)} ROWS OF DATA.')
         pred = model.predict(xTest)
+        if col == 'light_intensity':
+            yTest = np.expm1(yTest)
+            pred = np.expm1(pred)
         MSE = root_mean_squared_error(yTest,pred)
         R2 = r2_score(yTest,pred)
         MAE = mean_absolute_error(yTest,pred)
