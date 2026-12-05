@@ -29,8 +29,9 @@ export default function App(){
     console.log("Y")
     try{  
       const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getMLDetails`)
-      setModelData(res.data[0].data)
-      console.log(res.data,modelData)
+      console.log(res)
+      setModelData(res.data[0])
+      console.log(res)
     }catch(e){
       console.log(e)
     }
