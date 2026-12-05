@@ -1,7 +1,6 @@
 def getVer():
     from supabase import create_client
     import os
-    import json
     from dotenv import load_dotenv
     load_dotenv()
     url = os.environ.get("supabaseURL")

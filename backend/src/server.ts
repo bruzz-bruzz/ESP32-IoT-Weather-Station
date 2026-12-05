@@ -17,6 +17,7 @@ const rateLimiter = rateLimit({
     max: 100, // Limit each IP to 100 requests per window
     message: 'Too many requests, please try again later.'
 })
+app.set('trust proxy', 1)
 app.use(express.json())
 app.use(rateLimiter)
 app.use(cors({
