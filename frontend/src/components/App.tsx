@@ -23,7 +23,7 @@ export default function App(){
   const [predictionType,setPredictionType] = useState<'Temperature'|'Pressure'|'Humidity'|'Light Intensity'>("Temperature")
   const [predictionResponse,setPredictionResponse] = useState<null | Number>(null)
   const [isPredicting,setIsPredicting] = useState(false)
-  const [pages,setPages] = useState(0) //10 logs per page
+  const [pages,setPages] = useState(0) 
   async function loadData(){
     setLoading(true)
     try{
@@ -37,12 +37,19 @@ export default function App(){
     }
     setLoading(false)
   }
-  async function getPredictions(){
+  async function getPredictions() {
+    const date = new Date(predictDay.valueOf());
+    const hour = date.getHours();
+    const minute = date.getMinutes();
+    const minutesSinceMidnight = hour * 60 + minute;
+    getPredictionsWithFeatures([hour, minute, minutesSinceMidnight]);
+  }
+  async function getPredictionsWithFeatures(features: number[]) {
     setPredictionResponse(null)
     setIsPredicting(true)
     try{
       const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/predict`,{
-        features:[new Date(predictDay.valueOf()).getHours()],
+        features: features,
         type:predictionType.toLowerCase()
       })
       setPredictionResponse(res.data.data)
@@ -278,8 +285,7 @@ export default function App(){
               </div>
               <button 
                 className='bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 shadow-md'
-                onClick={()=>getPredictions()}
-              >
+                onClick={()=>getPredictions()}>
                 Run Prediction
               </button>
               
