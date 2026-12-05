@@ -7,19 +7,27 @@ import joblib
 import os
 from builder import build
 import numpy as np
+from contextlib import asynccontextmanager
+
 load_dotenv()
-def updateModels(app: FastAPI):
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Load the ML models
     app.state.pressureModel = joblib.load('models/pressure.pkl')
     app.state.humidityModel = joblib.load('models/humidity.pkl')
     app.state.temperatureModel = joblib.load('models/temperature.pkl')
     app.state.lightIntensityModel = joblib.load('models/light_intensity.pkl')
-app = FastAPI()
-updateModels(app)
+    yield
+
+app = FastAPI(lifespan=lifespan)
 security = HTTPBearer()
 EXPECTED_API_TOKEN = os.environ.get("API_TOKEN")
+
 class PredictionInput(BaseModel):
     features: list[float]
     type: str
+
 def verify_api_token(
     credentials: HTTPAuthorizationCredentials = Depends(security),
 ):
@@ -38,12 +46,20 @@ def verify_api_token(
             detail="Invalid or missing API token",
             headers={"WWW-Authenticate": "Bearer"},
         )
+
+def updateModels():
+    app.state.pressureModel = joblib.load('models/pressure.pkl')
+    app.state.humidityModel = joblib.load('models/humidity.pkl')
+    app.state.temperatureModel = joblib.load('models/temperature.pkl')
+    app.state.lightIntensityModel = joblib.load('models/light_intensity.pkl')
+
 @app.post("/retrain",dependencies=[Depends(verify_api_token)])
 def retrain():
     build()
-    updateModels(app)
+    updateModels()
     print("RETRAINING DONE.")
     return {"message":"DONE"}
+
 @app.post("/predict")
 def predict(data: PredictionInput, request: Request):
     input_data = np.array(data.features).reshape(1, 3)
