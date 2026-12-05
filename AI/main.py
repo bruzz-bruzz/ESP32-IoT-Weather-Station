@@ -14,6 +14,7 @@ def updateModels(app: FastAPI):
     app.state.temperatureModel = joblib.load('models/temperature.pkl')
     app.state.lightIntensityModel = joblib.load('models/light_intensity.pkl')
 app = FastAPI()
+updateModels(app)
 security = HTTPBearer()
 EXPECTED_API_TOKEN = os.environ.get("API_TOKEN")
 class PredictionInput(BaseModel):
