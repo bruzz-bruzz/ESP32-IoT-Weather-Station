@@ -26,6 +26,7 @@ export default function App(){
   const [pages,setPages] = useState(0) 
   const [modelData,setModelData] = useState<null|any>(null)
   async function getModelData(){
+    console.log("Y")
     try{  
       const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getMLDetails`)
       setModelData(res.data[0].data)
