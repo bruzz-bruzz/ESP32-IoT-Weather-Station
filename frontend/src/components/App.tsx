@@ -259,10 +259,61 @@ export default function App(){
         )}
         {loading === false && logData.length > 0 && dataType === 'Predict' && (
           <div className="flex justify-center items-center p-6">
-            <div className='flex flex-col gap-4 p-8 bg-white border border-gray-200 rounded-xl shadow-lg w-full max-w-md'>
-              <h1 className='text-3xl font-bold text-gray-800 text-center'>Predict Weather</h1>
-              <p className='italic text-gray-300'>Keep in mind that the AI responses may be delayed as a result of Render's limitations.</p>
-              <div className='flex flex-col gap-4 p-6 bg-[#f8faf6] border border-[#d7e2dd] rounded-xl w-full'>
+            <div className='flex flex-col md:flex-row gap-6 p-8 bg-white border border-gray-200 rounded-xl shadow-lg w-full max-w-4xl'>
+              <div className='w-full md:w-1/2'>
+                <h1 className='text-3xl font-bold text-gray-800 text-center mb-4'>Predict Weather</h1>
+                <p className='italic text-gray-400 text-sm mb-6'>Keep in mind that the AI responses may be delayed as a result of Render's limitations.</p>
+                
+                <div className='flex flex-col gap-4'>
+                  <div className='flex flex-col gap-2'>
+                    <label className='font-semibold text-gray-600'>Select Date & Time:</label>
+                    <input 
+                      type='datetime-local' 
+                      defaultValue={new Date(predictDay.valueOf() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)} 
+                      className='border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-400 outline-none' 
+                      onChange={(e)=>{
+                        setPredictDay(new Date(e.target.value).getTime())
+                      }} 
+                    />
+                  </div>
+
+                  <div className='flex flex-col gap-2'>
+                    <label className='font-semibold text-gray-600'>Prediction Type:</label>
+                    <select 
+                      className='border border-gray-300 rounded-lg p-2 bg-[#f4f8f5] text-center focus:ring-2 focus:ring-blue-400 outline-none' 
+                      value={predictionType.toLowerCase()} 
+                      onChange={(e)=>{
+                        setPredictionType(e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1) as 'Temperature'|'Pressure'|'Humidity')
+                        setPredictionResponse(null)
+                      }}
+                    >
+                      <option value="temperature">Temperature</option>
+                      <option value="pressure">Pressure</option>
+                      <option value="humidity">Humidity</option>
+                      <option value="light_intensity">Light Intensity</option>
+                    </select>
+                  </div>
+                  <button 
+                    className='bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 shadow-md'
+                    onClick={()=>getPredictions()}>
+                    Run Prediction
+                  </button>
+                  
+                  <div className='text-center mt-2'>
+                    {predictionResponse === null && isPredicting === false && (
+                      <p className='text-gray-500 italic'>No predictions available yet.</p>
+                    )}
+                    {predictionResponse !== null && isPredicting === false && typeof predictionResponse === 'number' && (
+                      <p className='text-2xl font-bold text-blue-600'>Result: {String(predictionResponse.toFixed(3))}{predictionType === 'Temperature' ? '°C' : predictionType === 'Pressure' ? 'hPa' : predictionType === 'Humidity' ? '%' : "Lux"}</p>
+                    )}
+                    {isPredicting === true && (
+                      <p className='text-blue-500 animate-pulse'>Predicting...</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className='w-full md:w-1/2 flex flex-col gap-4 p-6 bg-[#f8faf6] border border-[#d7e2dd] rounded-xl'>
                 <h3 className='text-lg font-bold text-[#173042] border-b border-[#d7e2dd] pb-2'>Model Performance Metrics</h3>
                 <div className='grid grid-cols-2 gap-4'>
                   <div className='bg-white p-3 rounded-lg border border-[#e4ece8] shadow-sm'>
@@ -275,7 +326,7 @@ export default function App(){
                   </div>
                 </div>
                 
-                <div className='space-y-3'>
+                <div className='space-y-3 overflow-y-auto max-h-[350px]'>
                   {['temperature','pressure','humidity','light_intensity'].map((val,idx)=>(
                       <div key={idx} className='bg-white p-4 rounded-lg border border-[#e4ece8]'>
                         <h4 className='text-sm font-bold text-[#173042] capitalize mb-2'>{val.replace('_', ' ')}</h4>
@@ -288,51 +339,6 @@ export default function App(){
                       </div>
                   ))}
                 </div>
-              </div>
-              <div className='flex flex-col gap-2'>
-                <label className='font-semibold text-gray-600'>Select Date & Time:</label>
-                <input 
-                  type='datetime-local' 
-                  defaultValue={new Date(predictDay.valueOf() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)} 
-                  className='border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-400 outline-none' 
-                  onChange={(e)=>{
-                    setPredictDay(new Date(e.target.value).getTime())
-                  }} 
-                />
-              </div>
-
-              <div className='flex flex-col gap-2'>
-                <label className='font-semibold text-gray-600'>Prediction Type:</label>
-                <select 
-                  className='border border-gray-300 rounded-lg p-2 bg-[#f4f8f5] text-center focus:ring-2 focus:ring-blue-400 outline-none' 
-                  value={predictionType.toLowerCase()} 
-                  onChange={(e)=>{
-                    setPredictionType(e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1) as 'Temperature'|'Pressure'|'Humidity')
-                    setPredictionResponse(null)
-                  }}
-                >
-                  <option value="temperature">Temperature</option>
-                  <option value="pressure">Pressure</option>
-                  <option value="humidity">Humidity</option>
-                  <option value="light_intensity">Light Intensity</option>
-                </select>
-              </div>
-              <button 
-                className='bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 shadow-md'
-                onClick={()=>getPredictions()}>
-                Run Prediction
-              </button>
-              
-              <div className='text-center mt-2'>
-                {predictionResponse === null && isPredicting === false && (
-                  <p className='text-gray-500 italic'>No predictions available yet.</p>
-                )}
-                {predictionResponse !== null && isPredicting === false && typeof predictionResponse === 'number' && (
-                  <p className='text-2xl font-bold text-blue-600'>Result: {String(predictionResponse.toFixed(3))}{predictionType === 'Temperature' ? '°C' : predictionType === 'Pressure' ? 'hPa' : predictionType === 'Humidity' ? '%' : "Lux"}</p>
-                )}
-                {isPredicting === true && (
-                  <p className='text-blue-500 animate-pulse'>Predicting...</p>
-                )}
               </div>
             </div>
           </div>
