@@ -27,6 +27,7 @@ app.use(cors({
 app.use(helmet())
 app.get('/getMLDetails',async(req:Request,res:Response<responseType>)=>{
     const {data,error} = await supabase.from("plantmodeldata").select("*")
+    console.log(data)
     if(error === null){
         return res.json({data:data,ok:true})
     } else{
