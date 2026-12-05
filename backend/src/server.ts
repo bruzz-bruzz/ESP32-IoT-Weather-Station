@@ -29,6 +29,7 @@ app.get('/getMLDetails',async(req:Request,res:Response<responseType>)=>{
     if(error === null){
         return res.json({data:data,ok:true})
     } else{
+        console.error(error)
         return res.json({data:[],ok:false})
     }
 })
