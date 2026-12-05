@@ -1,34 +1,48 @@
-from contextlib import asynccontextmanager
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Depends, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
+import secrets
+from dotenv import load_dotenv
 import joblib
+import os
 from builder import build
-from apscheduler.schedulers.background import BackgroundScheduler
 import numpy as np
+load_dotenv()
 def updateModels(app: FastAPI):
     app.state.pressureModel = joblib.load('models/pressure.pkl')
     app.state.humidityModel = joblib.load('models/humidity.pkl')
     app.state.temperatureModel = joblib.load('models/temperature.pkl')
     app.state.lightIntensityModel = joblib.load('models/light_intensity.pkl')
-def cron(app: FastAPI):
-    try:
-        build()
-        updateModels(app)
-        print("✅ MODELS RETRAINED AND LOADED.")
-    except Exception as e:
-        print(f"❌ Error during retrain/reload: {e}")
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    updateModels(app)
-    scheduler.add_job(cron, 'interval', days=7, args=[app])
-    scheduler.start()
-    yield
-    scheduler.shutdown()
-app = FastAPI(lifespan=lifespan)
-scheduler = BackgroundScheduler()
+app = FastAPI()
+security = HTTPBearer()
+EXPECTED_API_TOKEN = os.environ.get("API_TOKEN")
 class PredictionInput(BaseModel):
     features: list[float]
     type: str
+def verify_api_token(
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+):
+    if not EXPECTED_API_TOKEN:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Server API_TOKEN is not configured",
+        )
+    is_valid = secrets.compare_digest(
+        credentials.credentials.encode("utf-8"),
+        EXPECTED_API_TOKEN.encode("utf-8"),
+    )
+    if not is_valid:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or missing API token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+@app.post("/retrain",dependencies=[Depends(verify_api_token)])
+def retrain():
+    build()
+    updateModels()
+    print("RETRAINING DONE.")
+    return {"message":"DONE"}
 @app.post("/predict")
 def predict(data: PredictionInput, request: Request):
     input_data = np.array(data.features).reshape(-1, 1)
