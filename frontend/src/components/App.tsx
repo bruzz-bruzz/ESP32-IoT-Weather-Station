@@ -26,7 +26,6 @@ export default function App(){
   const [pages,setPages] = useState(0) 
   const [modelData,setModelData] = useState<null|any>(null)
   async function getModelData(){
-    console.log("Y")
     try{  
       const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getMLDetails`)
       setModelData(res.data.data[0].data)
@@ -263,16 +262,29 @@ export default function App(){
             <div className='flex flex-col gap-4 p-8 bg-white border border-gray-200 rounded-xl shadow-lg w-full max-w-md'>
               <h1 className='text-3xl font-bold text-gray-800 text-center'>Predict Weather</h1>
               <p className='italic text-gray-300'>Keep in mind that the AI responses may be delayed as a result of Render's limitations.</p>
-              <div className='flex flex-col gap-2'>
-                <h3>Version {modelData['version']}</h3>
-                <h4>Trained on {modelData['length']} rows of data.</h4>
-                <div className='flex flex-col gap-2'>
+              <div className='flex flex-col gap-4 p-6 bg-[#f8faf6] border border-[#d7e2dd] rounded-xl w-full'>
+                <h3 className='text-lg font-bold text-[#173042] border-b border-[#d7e2dd] pb-2'>Model Performance Metrics</h3>
+                <div className='grid grid-cols-2 gap-4'>
+                  <div className='bg-white p-3 rounded-lg border border-[#e4ece8] shadow-sm'>
+                    <p className='text-[0.65rem] font-bold tracking-wider text-[#668078] uppercase'>Model Version</p>
+                    <p className='text-sm font-semibold text-[#19706a]'>{modelData['version']}</p>
+                  </div>
+                  <div className='bg-white p-3 rounded-lg border border-[#e4ece8] shadow-sm'>
+                    <p className='text-[0.65rem] font-bold tracking-wider text-[#668078] uppercase'>Training Data</p>
+                    <p className='text-sm font-semibold text-[#19706a]'>{modelData['length']} rows</p>
+                  </div>
+                </div>
+                
+                <div className='space-y-3'>
                   {['temperature','pressure','humidity','light_intensity'].map((val,idx)=>(
-                      <div key={idx}>
-                        <h5>R2 Score: {modelData[val]['R2']}</h5>
-                        <h5>MAE Score: {modelData[val]['MAE']}</h5>
-                        <h5>MSE Score: {modelData[val]['MSE']}</h5>
-                        <h5>MAPE Score: {modelData[val]['MAPE']}</h5>
+                      <div key={idx} className='bg-white p-4 rounded-lg border border-[#e4ece8]'>
+                        <h4 className='text-sm font-bold text-[#173042] capitalize mb-2'>{val.replace('_', ' ')}</h4>
+                        <div className='grid grid-cols-2 gap-2 text-[0.75rem]'>
+                          <p><span className='text-[#668078]'>R²:</span> <span className='font-mono font-medium'>{modelData[val]['R2'].toFixed(3)}</span></p>
+                          <p><span className='text-[#668078]'>MAE:</span> <span className='font-mono font-medium'>{modelData[val]['MAE'].toFixed(3)}</span></p>
+                          <p><span className='text-[#668078]'>MSE:</span> <span className='font-mono font-medium'>{modelData[val]['MSE'].toFixed(3)}</span></p>
+                          <p><span className='text-[#668078]'>MAPE:</span> <span className='font-mono font-medium'>{modelData[val]['MAPE'].toFixed(3)}</span></p>
+                        </div>
                       </div>
                   ))}
                 </div>
