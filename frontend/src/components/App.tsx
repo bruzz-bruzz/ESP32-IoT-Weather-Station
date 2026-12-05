@@ -24,6 +24,14 @@ export default function App(){
   const [predictionResponse,setPredictionResponse] = useState<null | Number>(null)
   const [isPredicting,setIsPredicting] = useState(false)
   const [pages,setPages] = useState(0) 
+  const [modelData,setModelData] = useState<null|any>(null)
+  async function getModelData(){
+    try{  
+      const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getMLDetails`)
+      setModelData(res.data.data)
+      console.log(res.data.data)
+    }catch(e){}
+  }
   async function loadData(){
     setLoading(true)
     try{
@@ -145,6 +153,7 @@ export default function App(){
     return isNaN((sum / logData.length)) ? 0: (sum / logData.length).toFixed(3)
   }
   useEffect(()=>{
+    getModelData()
     loadData()
   },[])
   return (
@@ -254,7 +263,20 @@ export default function App(){
             <div className='flex flex-col gap-4 p-8 bg-white border border-gray-200 rounded-xl shadow-lg w-full max-w-md'>
               <h1 className='text-3xl font-bold text-gray-800 text-center'>Predict Weather</h1>
               <p className='italic text-gray-300'>Keep in mind that the AI responses may be delayed as a result of Render's limitations.</p>
-              
+              <div className='flex flex-col gap-2'>
+                <h3>Version {modelData['version']}</h3>
+                <h4>Trained on {modelData['length']} rows of data.</h4>
+                <div className='flex flex-col gap-2'>
+                  {['temperature','pressure','humidity','light_intensity'].map((val,idx)=>(
+                      <div key={idx}>
+                        <h5>R2 Score: {modelData[val]['R2']}</h5>
+                        <h5>MAE Score: {modelData[val]['MAE']}</h5>
+                        <h5>MSE Score: {modelData[val]['MSE']}</h5>
+                        <h5>MAPE Score: {modelData[val]['MAPE']}</h5>
+                      </div>
+                  ))}
+                </div>
+              </div>
               <div className='flex flex-col gap-2'>
                 <label className='font-semibold text-gray-600'>Select Date & Time:</label>
                 <input 

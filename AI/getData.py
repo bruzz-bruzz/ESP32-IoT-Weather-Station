@@ -28,4 +28,4 @@ def getData(col):
     dataframe = pd.DataFrame(dataframe)
     x,y = dataframe, dataframe['target']
     x = x.drop(columns=['target'])
-    return x,y
+    return x,y, len(data)

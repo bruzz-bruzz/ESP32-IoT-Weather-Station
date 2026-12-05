@@ -24,6 +24,14 @@ app.use(cors({
     credentials:false
 }))
 app.use(helmet())
+app.get('/getMLDetails',async(req:Request,res:Response<responseType>)=>{
+    const {data,error} = await supabase.from("plantmodeldata").select("*")
+    if(error === null){
+        return res.json({data:data,ok:true})
+    } else{
+        return res.json({data:[],ok:false})
+    }
+})
 app.get('/getData',async(req:Request,res:Response<responseType>)=>{
     const {data,error} = await supabase.from('sensor').select("*")
     if(error === null){

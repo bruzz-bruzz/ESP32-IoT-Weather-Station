@@ -8,18 +8,20 @@ import os
 from builder import build
 import numpy as np
 from contextlib import asynccontextmanager
-
+from supabase import create_client
+from getVer import getVer
 load_dotenv()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Load the ML models
     app.state.pressureModel = joblib.load('models/pressure.pkl')
     app.state.humidityModel = joblib.load('models/humidity.pkl')
     app.state.temperatureModel = joblib.load('models/temperature.pkl')
     app.state.lightIntensityModel = joblib.load('models/light_intensity.pkl')
     yield
-
+url = os.environ.get("supabaseURL")
+key = os.environ.get("supabaseKey")
+supabase = create_client(url, key)
 app = FastAPI(lifespan=lifespan)
 security = HTTPBearer()
 EXPECTED_API_TOKEN = os.environ.get("API_TOKEN")
@@ -55,9 +57,11 @@ def updateModels():
 
 @app.post("/retrain",dependencies=[Depends(verify_api_token)])
 def retrain():
-    build()
+    metrics = build()
+    metrics['version'] = getVer() + 1
     updateModels()
     print("RETRAINING DONE.")
+    supabase.table("plantmodeldata").update({"data": metrics}).eq("id", 1).execute()
     return {"message":"DONE"}
 
 @app.post("/predict")
