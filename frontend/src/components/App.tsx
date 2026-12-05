@@ -280,10 +280,10 @@ export default function App(){
                       <div key={idx} className='bg-white p-4 rounded-lg border border-[#e4ece8]'>
                         <h4 className='text-sm font-bold text-[#173042] capitalize mb-2'>{val.replace('_', ' ')}</h4>
                         <div className='grid grid-cols-2 gap-2 text-[0.75rem]'>
-                          <p><span className='text-[#668078]'>R²:</span> <span className='font-mono font-medium'>{modelData[val]['R2']}</span></p>
-                          <p><span className='text-[#668078]'>MAE:</span> <span className='font-mono font-medium'>{modelData[val]['MAE']}</span></p>
-                          <p><span className='text-[#668078]'>MSE:</span> <span className='font-mono font-medium'>{modelData[val]['MSE']}</span></p>
-                          <p><span className='text-[#668078]'>MAPE:</span> <span className='font-mono font-medium'>{modelData[val]['MAPE'].toFixed(3)}</span></p>
+                          <p><span className='text-[#668078]'>R²:</span> <span className='font-mono font-medium'>{Number(modelData[val]['R2']).toFixed(3)}</span></p>
+                          <p><span className='text-[#668078]'>MAE:</span> <span className='font-mono font-medium'>{Number(modelData[val]['MAE']).toFixed(3)}</span></p>
+                          <p><span className='text-[#668078]'>MSE:</span> <span className='font-mono font-medium'>{Number(modelData[val]['MSE']).toFixed(3)}</span></p>
+                          <p><span className='text-[#668078]'>MAPE:</span> <span className='font-mono font-medium'>{Number(modelData[val]['MAPE']).toFixed(3)}</span></p>
                         </div>
                       </div>
                   ))}
