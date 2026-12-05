@@ -46,8 +46,6 @@ app.post('/predict',async(req:Request,res:Response<responseType>)=>{
             type:req.body.type,
             features:req.body.features
         })
-        console.log(predict)
-        console.log(`${process.env.AI_URL}predict`)
         return res.json({data:predict.data.prediction,ok:true})
     } catch (error) {
         console.log(error)
