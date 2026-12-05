@@ -7,8 +7,6 @@ def build():
     from sklearn.model_selection import train_test_split
     for col in ['temperature','pressure','humidity','light_intensity']:
         x,y = getData(col)
-        x = np.array(x)
-        y = np.array(y)
         xTrain,xTest,yTrain,yTest = train_test_split(x,y,test_size=0.2,random_state=42,shuffle=False)
         model = ''
         if col == 'humidity':
