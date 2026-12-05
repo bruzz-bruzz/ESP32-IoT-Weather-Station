@@ -14,7 +14,7 @@ jobs:
           API_TOKEN: ${{ secrets.API_TOKEN }}
           ENDPOINT_URL: ${{ secrets.ENDPOINT_URL }}
         run: |
-          curl --fail-with-body -sS -X POST "${{ secrets.ENDPOINT_URL }}" \
+          curl --fail-with-body -sS -X POST "$ENDPOINT_URL" \
             -H "Authorization: Bearer $API_TOKEN" \
             -H "Content-Type: application/json" \
             -d '{
