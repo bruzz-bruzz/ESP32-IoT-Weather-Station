@@ -42,7 +42,7 @@ export default function App(){
     const hour = date.getHours();
     const minute = date.getMinutes();
     const minutesSinceMidnight = hour * 60 + minute;
-    getPredictionsWithFeatures([hour, minute, minutesSinceMidnight]);
+    getPredictionsWithFeatures([minute, minutesSinceMidnight, hour]);
   }
   async function getPredictionsWithFeatures(features: number[]) {
     setPredictionResponse(null)

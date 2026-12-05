@@ -46,6 +46,7 @@ def retrain():
 @app.post("/predict")
 def predict(data: PredictionInput, request: Request):
     input_data = np.array(data.features).reshape(-1, 1)
+    print(input_data)
     if data.type == 'pressure':
         prediction = request.app.state.pressureModel.predict(input_data)
         return {"prediction": float(prediction[0])}
