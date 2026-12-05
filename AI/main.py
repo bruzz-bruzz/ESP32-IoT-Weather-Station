@@ -40,7 +40,7 @@ def verify_api_token(
 @app.post("/retrain",dependencies=[Depends(verify_api_token)])
 def retrain():
     build()
-    updateModels()
+    updateModels(app)
     print("RETRAINING DONE.")
     return {"message":"DONE"}
 @app.post("/predict")
