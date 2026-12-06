@@ -1,75 +1,36 @@
 # ESP32 Firmware
 
-This directory contains the firmware for the ESP32-based weather station and related hardware documentation.
+This directory contains the firmware and hardware design documentation for the physical **ESP32 Weather Station** unit, capable of monitoring temperature, humidity, atmospheric pressure, light, and VOCs.
 
-## How It Works
-- **Sensor Reading:** The ESP32 wakes up from deep sleep, initializes sensors (BMP280, SGP40, DHT11, HW-486), reads environmental data, and calculates values.
-- **Data Transmission:** The data is serialized to JSON and sent via an HTTP POST request to the Supabase endpoint.
-- **Power Management:** After transmitting data, the ESP32 enters deep sleep for a configurable amount of time (15 minutes) to conserve power, then cycles again.
+---
 
-## Folder Layout
-- `weather_station.ino`: Main Arduino firmware.
-- `Schematic.png`: Wiring diagram for the sensor array.
-- `3D Prints`: STL Files used for 3D printing the enclosure.
+## 🏗️ Hardware Architecture
+The station utilizes an ESP32 microcontroller with optimized firmware for low-power operation.
+- **Sensors**: BMP280, SGP40, DHT11, HW-486.
+- **Power Management**: Advanced deep-sleep cycles are implemented to drastically extend battery life, waking only to record and transmit data.
 
-## Needed Libraries
-- Wire.h
-- WiFi.h
-- HTTPClient.h
-- WiFiClient.h
-- ArduinoJson.h
-- DHT.h
-- Adafruit_BMP280.h
-- Adafruit_SGP40.h
-
-## Circuit Diagram
-![Circuit Diagram](Schematic.png)
-
-## 3D Prints
-
-The case was 3D-printed using white PLA filament. Total print time was about 6 hours 55 minutes using an Ender 3 V2.
-
-| Dimension | Length (mm)
-| --- | ---
-| Outer width | 95
-| Outer length | 70
-| Wall thickness | 5
-| Inner width | 85
-| Inner length | 60
-| Slot in holes type 1 length | 10
-| Slot in holes type 1 width | 5
-| Slot in holes type 2 length | 15
-| Slot in holes type 2 width | 5
-
-Cover measurements
-
-| Dimension | Length (mm)
-| --- | --- 
-| Width | 85
-| Length | 60
-| Slot in protrusion type 1 length | 10
-| Slot in protrusion type 1 width | 5
-| Slot in protrusion type 2 length | 15
-| Slot in protrusion type 2 width | 5
-| Vent length | 55
-| Vent width | 3
-| BMP 280 Hole Width | 17
-| BMP 280 Hole Length | 13
-| DHT11 Hole Width | 13
-| DHT11 Hole Length | 20
-| SGP40 Hole Width | 15
-| SGP40 Hole Length | 12
-| HW-486 Hole Width | 21
-| HW-486 Hole Length | 17 
-
-## Hardware Components
-- ESP32
-- Sensors: BMP280 (Temperature/Pressure), SGP40 (VOC), DHT11 (Temp/Humidity), HW-486 (Light Intensity).
-
-## Setup
+## 🚀 Deployment & Firmware
+### Setup
 1. Open `weather_station.ino` in the Arduino IDE.
-2. Configure Wi-Fi credentials (`ssid`, `password`) and Supabase endpoints (`supabase_url`, `anon_key`).
-3. Flash the firmware to your ESP32 board.
+2. Update Wi-Fi credentials (`ssid`, `password`) and Supabase endpoint credentials (`supabase_url`, `anon_key`) in the configuration header.
+3. Flash the firmware to your ESP32 hardware unit.
 
-## Flowchart
-![Hardware flowchart](flowchart.png)
+### Libraries
+Required Arduino libraries:
+`Wire.h`, `WiFi.h`, `HTTPClient.h`, `WiFiClient.h`, `ArduinoJson.h`, `DHT.h`, `Adafruit_BMP280.h`, `Adafruit_SGP40.h`.
+
+## 📐 Physical Design
+- **Enclosure**: STL files for 3D printing a custom, robust enclosure (approx. 6–7 hour print time).
+- **Schematics**: Refer to `Schematic.png` for complete wiring details.
+
+## ⚙️ Workflow
+1. **Wake**: ESP32 wakes from deep sleep.
+2. **Measure**: Initializes and polls onboard sensors.
+3. **Transmit**: Sends data over HTTP POST to the cloud backend.
+4. **Sleep**: Enters low-power deep-sleep mode for the next cycle (default: 15 minutes).
+
+---
+
+## 🔗 Documentation
+- **Root Overview**: Please consult the [root README.md](../README.md) for full project context.
+- **Setup Requirements**: See `../docs/` for specific environment configuration and deployment steps.

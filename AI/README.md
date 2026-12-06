@@ -1,30 +1,46 @@
 # AI Prediction Engine
 
-This directory contains the machine learning components for the IoT weather station project. It uses historical sensor data to train models and provides an API to predict future weather conditions.
+The **AI Prediction Engine** is the intelligence layer of the IoT Weather Station. It consumes historical sensor data to train machine learning models and provides automated weather forecasting services.
 
-## Architecture Diagram
-![AI Prediction Flow](flowchart.png)
+---
 
-## Setup/Installation
-1. Ensure Python is installed.
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## 🏗️ Architecture
+The engine uses Python to process telemetry data stored in the database. It employs a **RandomForestRegressor** to identify environmental trends and predict future readings based on historical patterns.
 
-## Environment Variables
+## 🛠️ Technology Stack
+- **Language**: Python 3.x
+- **Framework**: FastAPI (for the prediction service)
+- **ML Library**: Scikit-learn, Pandas, NumPy
+- **Data Handling**: Utility scripts for database interaction via the Backend API.
+
+## 🚀 Setup & Usage
+### Installation
+Ensure Python is installed, then install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+### Configuration
 Create an `.env` file in this directory based on the configuration defined in `../docs/ENVIRONMENT_VARIABLES.md`.
 
-## Key Files/Logic
-- `main.py`: FastAPI application that loads the pre-trained models upon startup and exposes a `/predict` endpoint.
-- `builder.py`: Main script for fetching data, training the `RandomForestRegressor` models, and saving them.
-- `getData.py`: Utility module for querying the backend API.
-- `models/`: Directory where trained model artifacts (`.pkl`) are stored.
-- `requirements.txt`: Python dependencies.
-- `test.py`: Testing script for verification.
+### Execution
+- **Train Models**: Run the training pipeline to process the latest historical dataset:
+  ```bash
+  python builder.py
+  ```
+- **Start Prediction API**: Launch the service to enable real-time prediction requests:
+  ```bash
+  uvicorn main:app --reload
+  ```
 
-## Useful Commands
-- **Train Models:** `python builder.py`
-- **Start API:** `uvicorn main:app --reload`
-- **API Endpoint:** **POST** `/predict` (expects `features` list and `type` string)
+## ⚙️ Key Components
+- `main.py`: FastAPI application hosting the model inference endpoint.
+- `builder.py`: Pipeline script for data fetching, model training, and artifact persistence.
+- `getData.py`: Data ingestion utilities for communicating with the primary backend.
+- `models/`: Storage directory for serialized model files (`.pkl`).
+- `test.py`: Verification scripts for unit testing model predictions.
 
+---
+
+## 🔗 Documentation
+For details on authentication, endpoint payloads, and deployment, please refer to the project-wide documentation in `../docs/`.
