@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "@types/three": "^0.187.0",
     "axios": "^1.19.0",
     "chart.js": "^4.5.1",
     "react": "^19.2.8",
@@ -18,7 +19,8 @@
     "react-cookie": "^8.1.2",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.2",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^24.13.3",

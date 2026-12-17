@@ -2,6 +2,7 @@ import {useState,useEffect} from 'react'
 import {Link} from 'react-router-dom'
 import axios from 'axios'
 import Github from './Github.tsx'
+import STLViewer from './STLViewer/STLViewer.tsx'
 import Chart from './Chart.tsx'
 import './App.css'
 type showDataType = 'Graph' | 'Table' | 'Predict'
@@ -164,6 +165,7 @@ export default function App(){
           <p className='mt-3.5 text-[0.95rem] text-[#60746f]'>Live conditions.</p>
           <Link target='_blank' to='/about'>
             <p className='underline mt-3.5 text-[0.95rem] text-[#60746f]'>About this project</p>
+            <Link to='/models' className='underline text-[0.95rem] text-[#60746f]'>View 3D Models</Link>
           </Link>
         </div>
         <div className='inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-[#c7ddd5] bg-[#f7fcf8] px-3.5 py-2.5 text-[0.78rem] font-bold text-[#365c58]'>
@@ -345,6 +347,7 @@ export default function App(){
         )}
       </section>
       <Github repoURL="https://github.com/bruzz-bruzz/esp32-iot-weather-station-" profileURL="https://github.com/bruzz-bruzz"/>
+
     </main>
   )
 }
