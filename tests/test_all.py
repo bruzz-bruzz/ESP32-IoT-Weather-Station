@@ -9,7 +9,7 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv()
-PAR = Path.cwd().parent
+PAR = Path(__file__).resolve().parent.parent
 def test_models_exist():
     models = os.listdir(f"{PAR}/AI/models")
     assert 'humidity.pkl' in models and 'light_intensity.pkl' in models and 'pressure.pkl' in models and 'temperature.pkl' in models
