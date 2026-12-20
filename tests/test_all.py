@@ -11,11 +11,11 @@ from dotenv import load_dotenv
 load_dotenv()
 PAR = Path.cwd().parent
 def test_models_exist():
-    models = os.listdir(f"{PAR}\\AI\\models")
+    models = os.listdir(f"{PAR}/AI/models")
     assert 'humidity.pkl' in models and 'light_intensity.pkl' in models and 'pressure.pkl' in models and 'temperature.pkl' in models
 @pytest.mark.parametrize("model",['humidity','light_intensity','pressure','temperature'])
 def test_models_load(model):
-    assert joblib.load(f"{PAR}\\AI/models\\{model}.pkl")
+    assert joblib.load(f"{PAR}/AI/models/{model}.pkl")
 @pytest.mark.parametrize("model",['humidity','light_intensity','pressure','temperature'])
 def test_models_predict(model):
     m = joblib.load(f"{PAR}/AI/models/{model}.pkl")
@@ -26,7 +26,7 @@ def getAllPy():
     for root,_,files in os.walk(PAR):
         for file in files:
             if file.endswith(".py"):
-                arr.append(root + '\\' + file)
+                arr.append(root + '/' + file)
     return arr
 @pytest.mark.parametrize("file",getAllPy())
 def test_compile(file):
