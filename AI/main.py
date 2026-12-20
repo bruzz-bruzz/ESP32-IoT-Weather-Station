@@ -70,7 +70,7 @@ def predict(data: PredictionInput, request: Request):
     print(input_data)
     if data.type == 'pressure':
         prediction = request.app.state.pressureModel.predict(input_data)
-        return {"prediction": float(prediction[0])}
+        return {"prediction": float(prediction[0])} 
     elif data.type == 'humidity':
         prediction = request.app.state.humidityModel.predict(input_data)
         return {'prediction': float(prediction[0])}
