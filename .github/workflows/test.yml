@@ -18,7 +18,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest requests joblib scikit-learn numpy python-dotenv pathlib py_compile 
+          pip install pytest joblib numpy python-dotenv requests
       - name: Run tests
         env:
           BACKEND: ${{ secrets.BACKEND }}
