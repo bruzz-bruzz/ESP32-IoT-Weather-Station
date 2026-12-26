@@ -1,1 +1,6 @@
-{"watch":["src"],"ignore":["src/**/*.spec.ts"],"ext":"ts,html,css,ejs,json","exec":"tsx src/server.ts"}
+{
+  "watch": ["src"],
+  "ignore": ["src/**/*.spec.ts"],
+  "ext": "ts,html,css,ejs,json",
+  "exec": "tsx src/server.ts"
+}

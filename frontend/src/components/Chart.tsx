@@ -9,16 +9,8 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js';
-import type {ChartOptions} from 'chart.js'
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-);
+import type { ChartOptions } from 'chart.js';
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 const options: ChartOptions<'line'> = {
   responsive: true,
   maintainAspectRatio: false,
@@ -48,12 +40,12 @@ const options: ChartOptions<'line'> = {
   },
 };
 type givenData = {
-    data:{
-        labels:string[],
-        datasets:any[]
-    }
-}
-export default function TypedLineGraph({data}:givenData) {
+  data: {
+    labels: string[];
+    datasets: any[];
+  };
+};
+export default function TypedLineGraph({ data }: givenData) {
   const styledData = {
     ...data,
     datasets: data.datasets.map((dataset) => ({
@@ -66,7 +58,7 @@ export default function TypedLineGraph({data}:givenData) {
       backgroundColor: `${dataset.borderColor}18`,
       spanGaps: true,
     })),
-  }
+  };
 
   return (
     <div style={{ width: '100%', height: '400px', maxWidth: '800px', margin: '0 auto' }}>

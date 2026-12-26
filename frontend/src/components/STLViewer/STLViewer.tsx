@@ -21,7 +21,7 @@ const STLViewer: React.FC<STLViewerProps> = ({ url }) => {
       75,
       mountRef.current.clientWidth / mountRef.current.clientHeight,
       0.1,
-      1000
+      1000,
     );
     camera.position.z = 5;
 
@@ -31,7 +31,7 @@ const STLViewer: React.FC<STLViewerProps> = ({ url }) => {
 
     // Controls
     const controls = new OrbitControls(camera, renderer.domElement);
-    
+
     // Lighting
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
     scene.add(ambientLight);
@@ -47,15 +47,15 @@ const STLViewer: React.FC<STLViewerProps> = ({ url }) => {
     // Load STL
     const loader = new STLLoader();
     loader.load(url, (geometry) => {
-      const material = new THREE.MeshPhysicalMaterial({ 
+      const material = new THREE.MeshPhysicalMaterial({
         color: 0x2da277, // Updated to match your theme green
         metalness: 0.1,
         roughness: 0.5,
         clearcoat: 0.5,
-        side: THREE.DoubleSide
+        side: THREE.DoubleSide,
       });
       const mesh = new THREE.Mesh(geometry, material);
-      
+
       // Center the model and adjust camera
       geometry.computeBoundingBox();
       const boundingBox = geometry.boundingBox!;
@@ -64,14 +64,14 @@ const STLViewer: React.FC<STLViewerProps> = ({ url }) => {
       const center = new THREE.Vector3();
       boundingBox.getCenter(center);
       mesh.position.sub(center);
-      
+
       const maxDim = Math.max(size.x, size.y, size.z);
       const fov = camera.fov * (Math.PI / 180);
-      let cameraDistance = Math.abs(maxDim / Math.sin(fov / 2));
-      
+      const cameraDistance = Math.abs(maxDim / Math.sin(fov / 2));
+
       camera.position.z = cameraDistance * 1.5; // Zoom out a bit more
       camera.lookAt(0, 0, 0);
-      
+
       scene.add(mesh);
     });
 
@@ -90,7 +90,9 @@ const STLViewer: React.FC<STLViewerProps> = ({ url }) => {
     };
   }, [url]);
 
-  return <div ref={mountRef} className="w-full h-96 border border-gray-300 rounded-lg overflow-hidden" />;
+  return (
+    <div ref={mountRef} className="w-full h-96 border border-gray-300 rounded-lg overflow-hidden" />
+  );
 };
 
 export default STLViewer;

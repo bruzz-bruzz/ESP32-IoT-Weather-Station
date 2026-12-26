@@ -3,6 +3,7 @@
 Handles the archiving of raw weather data from Supabase to a secondary storage (`sensorarchive` table) for long-term retention.
 
 ## Functionality
+
 - **Tech Stack:** Built with Node.js, TypeScript, and Supabase.
 - **How the Cron Works:**
   - A serverless function located at `api/updater.ts` contains the logic to fetch raw data from the `sensor` table and upsert it into the `sensorarchive` table.
@@ -10,4 +11,5 @@ Handles the archiving of raw weather data from Supabase to a secondary storage (
   - The function validates a `CRON_SECRET` in the authorization header to ensure secure execution.
 
 ## Flowchart
+
 ![Archiver CRON Flow](archiver.png)

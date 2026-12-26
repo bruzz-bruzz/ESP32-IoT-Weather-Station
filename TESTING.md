@@ -7,11 +7,13 @@ This document outlines the testing strategy for the IoT Weather Station, coverin
 Our backend tests ensure data integrity and model stability.
 
 ### Current Implementation (`tests/test_all.py`)
+
 - **Model Checks:** Validates existence and loadability of `.pkl` files.
 - **Inference:** Verifies the AI models accept input and return a prediction.
 - **Endpoint Health:** Checks that `/getMLDetails`, `/getData`, `/archives`, and `/predict` respond with a success status.
 
 ### Recommended Additions
+
 - **Schema Validation:** Use `pydantic` or `jsonschema` to ensure API responses contain expected fields (`humidity`, `temperature`, etc.) and data types.
 - **Stale Data Alert:** Add a test that compares the `created_at` timestamp of the latest record in `/getData` to the current time. Warn if the sensor hasn't reported in > 24 hours.
 - **Boundary Testing:** Send extreme/out-of-bounds input to the `/predict` endpoint to verify error handling rather than just a 200 OK.
@@ -23,6 +25,7 @@ Our backend tests ensure data integrity and model stability.
 Tests ensure the UI handles data states (loading, empty, error) gracefully.
 
 ### Key Targets
+
 - **Data Processing:** Unit test `constructGraphData` and `getAverageForChart` in `App.tsx` with mocked `logData`.
 - **Loading States:** Verify that "Loading..." appears when `loading` state is `true`.
 - **Pagination:** Validate boundary conditions for `currPage` (e.g., cannot go below 0 or beyond `pages`).
@@ -34,9 +37,10 @@ Tests ensure the UI handles data states (loading, empty, error) gracefully.
 We will use Playwright to simulate real user behavior.
 
 ### Key Scenarios
+
 1. **Dashboard Load:** Verify initial data load and disappearance of the "Loading..." spinner.
 2. **Tab Navigation:** Ensure the UI switches correctly between Table, Graph, and Prediction views.
-3. **Prediction Workflow:** 
+3. **Prediction Workflow:**
    - Enter data in the Date/Time picker.
    - Select prediction type.
    - Click "Run Prediction".
