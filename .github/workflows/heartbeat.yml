@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Send POST request
         env:
-          API_TOKEN: ${{ secrets.HEARTBEAT_TOKEN }}
-          ENDPOINT_URL: ${{ secrets.HEARTBEAT_URL }}
+          HEARTBEAT_TOKEN: ${{ secrets.HEARTBEAT_TOKEN }}
+          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
         run: |
           curl --fail-with-body -sS -X POST "$HEARTBEAT_URL" \ -H "Authorization: Bearer $HEARTBEAT_TOKEN" \ -H "Content-Type: application/json" \ -d '{ "repository": "${{ github.repository }}", "event": "hourly_check" }'
