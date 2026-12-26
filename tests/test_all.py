@@ -7,7 +7,6 @@ import numpy as np
 import pytest
 import requests
 from dotenv import load_dotenv
-
 from getData import getData
 from getVer import getVer
 

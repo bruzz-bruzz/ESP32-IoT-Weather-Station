@@ -1,9 +1,14 @@
 def build():
-    from getData import getData
     import joblib
     import numpy as np
-    from sklearn.metrics import root_mean_squared_error, r2_score, mean_absolute_error, mean_absolute_percentage_error
-    from sklearn.ensemble import RandomForestRegressor  
+    from getData import getData
+    from sklearn.ensemble import RandomForestRegressor
+    from sklearn.metrics import (
+        mean_absolute_error,
+        mean_absolute_percentage_error,
+        r2_score,
+        root_mean_squared_error,
+    )
     from sklearn.model_selection import train_test_split
     metricsDict = {}
     # get metrics

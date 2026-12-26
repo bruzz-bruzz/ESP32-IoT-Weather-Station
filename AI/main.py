@@ -1,15 +1,17 @@
-from fastapi import FastAPI, HTTPException, Request, Depends, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel
-import secrets
-from dotenv import load_dotenv
-import joblib
 import os
-from builder import build
-import numpy as np
+import secrets
 from contextlib import asynccontextmanager
-from supabase import create_client
+
+import joblib
+import numpy as np
+from builder import build
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, HTTPException, Request, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from getVer import getVer
+from pydantic import BaseModel
+from supabase import create_client
+
 load_dotenv()
 
 @asynccontextmanager

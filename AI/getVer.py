@@ -1,7 +1,8 @@
 def getVer():
-    from supabase import create_client
     import os
+
     from dotenv import load_dotenv
+    from supabase import create_client
     load_dotenv()
     url = os.environ.get("supabaseURL")
     key = os.environ.get("supabaseKey")

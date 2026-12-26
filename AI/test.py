@@ -1,11 +1,18 @@
-import numpy as np
-from datetime import datetime
 import json
-import pandas as pd
-from sklearn.metrics import root_mean_squared_error, r2_score, mean_absolute_error, mean_absolute_percentage_error
-from sklearn.ensemble import RandomForestRegressor  
-from sklearn.model_selection import train_test_split
+from datetime import datetime
 from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_absolute_percentage_error,
+    r2_score,
+    root_mean_squared_error,
+)
+from sklearn.model_selection import train_test_split
+
 data = ''
 with open("data.json",'r') as f:
     data = json.loads(f.read())

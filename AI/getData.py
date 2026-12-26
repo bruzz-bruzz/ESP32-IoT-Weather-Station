@@ -1,11 +1,12 @@
 def getData(col):
-    import requests
+    import os
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
     import numpy as np
     import pandas as pd
-    from zoneinfo import ZoneInfo
-    from datetime import datetime
+    import requests
     from dotenv import load_dotenv
-    import os
     load_dotenv()
     res = requests.get(os.getenv("BACKEND"))
     data = res.json()['data']
