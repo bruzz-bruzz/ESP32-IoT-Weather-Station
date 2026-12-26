@@ -38,12 +38,15 @@ def getAllPy():
 @pytest.mark.parametrize("file",getAllPy())
 def test_compile(file):
     assert py_compile.compile(file) is not None
-@pytest.mark.parametrize("url",[["GET",'/getMLDetails'],["GET",'/getData'],["GET",'/archives'],["POST",'/predict']])
+@pytest.mark.parametrize("url",[["GET",'/getMLDetails'],["GET",'/getData'],["GET",'/archives'],["POST",'/predict'],['POST','/checkHeartbeat']])
 def test_backend_endpoints(url):
     if url[0] == 'GET':
         assert requests.get(f'{os.getenv("BACKEND")}{url[1]}').ok
     elif url[0] == 'POST':
-        assert requests.post(f'{os.getenv("BACKEND")}{url[1]}').ok
+        assert requests.post(f'{os.getenv("BACKEND")}{url[1]}',headers={
+            'Content-Type':"application/json",
+            'Authorization':f"Bearer {os.getenv("HEARTBEAT_TOKEN")}",
+        }).ok
 @pytest.mark.parametrize("url",[["POST",'/predict']])
 def test_ai_endpoints(url):
     if url[0] == 'GET':
