@@ -258,7 +258,7 @@ export default function App(){
           </div>
         </div>
         )}
-        {loading === false && logData.length > 0 && dataType === 'Predict' && (
+        {loading === false && dataType === 'Predict' && (
           <div className="flex justify-center items-center p-6">
             <div className='flex flex-col md:flex-row gap-6 p-8 bg-white border border-gray-200 rounded-xl shadow-lg w-full max-w-4xl'>
               <div className='w-full md:w-1/2'>
