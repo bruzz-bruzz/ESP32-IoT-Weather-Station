@@ -50,6 +50,13 @@ app.get('/archives',async(req:Request,res:Response<responseType>) => {
         return res.json({data:data,ok:true})
     }
 })
+app.get('/getHeartbeat',async(req:Request,res:Response<responseType>) => {
+    const {data,error} = await supabase.from("plantmodeldata").select("*").eq('id',2)
+    if(error !== null){
+        return res.status(500).json({data:[],ok:false})
+    }
+    return res.status(200).json({data:data[0].data,ok:true})
+})
 app.post('/checkHeartbeat',async(req:Request,res:Response<responseType>) => {
     const authHeader = req.get("Authorization")
     if(!authHeader){
