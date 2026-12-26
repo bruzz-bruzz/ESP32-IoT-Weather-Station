@@ -26,7 +26,7 @@ jobs:
           TOKEN: ${{ secrets.TOKEN }}
           HEARTBEAT_TOKEN: ${{ secrets.HEARTBEAT_TOKEN }}
           ARCHIVEBACKEND: ${{ secrets.ARCHIVEBACKEND }}
-          SUPABASEURL: ${{ secrets.supabaseURL }}
+          supabaseURL: ${{ secrets.supabaseURL }}
           SUPABASEKey: ${{ secrets.supabaseKey }}
         run: |
           pytest tests/test_all.py
