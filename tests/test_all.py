@@ -8,8 +8,15 @@ import pytest
 import requests
 from dotenv import load_dotenv
 
+from getData import getData
+from getVer import getVer
+
 load_dotenv()
 PAR = Path(__file__).resolve().parent.parent
+def test_get_data():
+    assert getData('light_intensity')
+def test_valid_ver():
+    assert getVer() >= 1
 def test_models_exist():
     models = os.listdir(f"{PAR}/AI/models")
     assert 'humidity.pkl' in models and 'light_intensity.pkl' in models and 'pressure.pkl' in models and 'temperature.pkl' in models
@@ -30,13 +37,13 @@ def getAllPy():
     return arr
 @pytest.mark.parametrize("file",getAllPy())
 def test_compile(file):
-    assert py_compile.compile(file)
+    assert py_compile.compile(file) is not None
 @pytest.mark.parametrize("url",[["GET",'/getMLDetails'],["GET",'/getData'],["GET",'/archives'],["POST",'/predict']])
 def test_backend_endpoints(url):
     if url[0] == 'GET':
-        assert requests.get(f'{os.getenv("BACKEND")}{url[1]}')
+        assert requests.get(f'{os.getenv("BACKEND")}{url[1]}').ok
     elif url[0] == 'POST':
-        assert requests.post(f'{os.getenv("BACKEND")}{url[1]}')
+        assert requests.post(f'{os.getenv("BACKEND")}{url[1]}').ok
 @pytest.mark.parametrize("url",[["POST",'/predict']])
 def test_ai_endpoints(url):
     if url[0] == 'GET':
@@ -53,3 +60,14 @@ def test_ai_endpoints(url):
             'Authorization':f"Bearer {os.getenv("TOKEN")}",
         })
         assert res.ok
+def test_predict_with_malformed():
+    res = requests.post(f'{os.getenv("AI")}{'/predict'}',
+        json={
+            'features':[0,0],
+            'type':'pressure'
+        },
+        headers={
+            'Content-Type':"application/json",
+            'Authorization':f"Bearer {os.getenv("TOKEN")}",
+        })
+    assert not res.ok
