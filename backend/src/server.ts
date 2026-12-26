@@ -27,7 +27,6 @@ app.use(cors({
 app.use(helmet())
 app.get('/getMLDetails',async(req:Request,res:Response<responseType>)=>{
     const {data,error} = await supabase.from("plantmodeldata").select("*")
-    console.log(data)
     if(error === null){
         return res.json({data:data,ok:true})
     } else{
@@ -51,6 +50,58 @@ app.get('/archives',async(req:Request,res:Response<responseType>) => {
         return res.json({data:data,ok:true})
     }
 })
+app.post('/checkHeartbeat',async(req:Request,res:Response<responseType>) => {
+    const authHeader = req.get("Authorization")
+    if(!authHeader){
+        return res.status(401).json({data:[],ok:false})
+    }
+    const token = authHeader?.split(" ")[1]
+    if(token != process.env.HEARTBEAT){
+        return res.status(401).json({data:[],ok:false})
+    }
+    const {data,error} = await supabase.from("sensor").select("*").order("created_at",{ascending:true})
+    if(error !== null){
+        return res.status(500).json({data:[],ok:false})
+    }
+    if(data.length < 2){
+        return res.json({data:[],ok:false})
+    }
+    let timeIntervals:Number[] = []
+    let min = Infinity
+    let max = -Infinity
+    let avg = 0
+    for(let i = 0; i < data.length - 1; i++){
+        let int = Math.round((Number(new Date(data[i + 1].created_at)) - Number(new Date(data[i].created_at))) / 1000)
+        timeIntervals.push(int)
+        min = Math.min(min,int)
+        max = Math.max(max,int)
+        avg += int
+    }
+    avg /= (data.length - 1) 
+    let sorted = timeIntervals
+    sorted.sort((a,b) => Number(a) - Number(b))
+    let median = 0
+    let sqDiff = 0
+    for(var x of timeIntervals){
+        sqDiff += (Number(x) - avg) ** 2
+    }
+    sqDiff /= timeIntervals.length
+    let std = Math.sqrt(sqDiff)
+    if(sorted.length % 2 == 0){
+        median = (Number(sorted[Math.floor(sorted.length / 2)]) + Number(sorted[Math.floor(sorted.length / 2) - 1])) / 2
+    }else{
+        median = Number(sorted[Math.floor(sorted.length / 2)])
+    }
+    try{
+        const {error} = await supabase.from("plantmodeldata").update({'data':{'avg':avg,'max':max,'min':min,'std':std,count:data.length,'median':median}}).eq('id',2)
+        if(error){
+            return res.status(500).json({data:[],ok:false})
+        }
+        return res.json({data:[],ok:true})
+    }catch(e){
+        return res.json({data:[],ok:false})
+    }
+})
 app.post('/predict',async(req:Request,res:Response<responseType>)=>{
     try {
         const predict = await axios.post(`${process.env.AI_URL}predict`,{
@@ -59,7 +110,6 @@ app.post('/predict',async(req:Request,res:Response<responseType>)=>{
         })
         return res.json({data:predict.data.prediction,ok:true})
     } catch (error) {
-        console.log(error)
         return res.json({data:null,ok:false})
     }
 })
