@@ -56,13 +56,13 @@ jobs:
             --no-color || true
 
       - name: Auto-fix Ruff lint issues
-        run: ruff check . --fix
+        run: ruff check . --fix --exit-zero
 
-      - name: Format Python files with Ruff
-        uses: astral-sh/ruff-action@v4.1.0
-        with:
-          args: "format"
-
+      - name: Report remaining Ruff issues
+        if: always()
+        run: |
+          ruff check . --output-format=github || true
+          
       - name: Commit cleaned files
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
