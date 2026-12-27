@@ -1,19 +1,21 @@
 openapi: 3.0.3
 info:
   title: IoT Weather Station API
-  description: Combined API for backend data and AI forecasting services.
+  description: Combined API for backend data and AI forecasting services. All endpoints are protected by CORS.
   version: 1.0.0
 servers:
-  - url: https://backend-teal-two-14.vercel.app
+  - url: http://localhost:3000
     description: Backend Service (Express.js)
-  - url: https://esp32-iot-weather-station-ai-predictor.onrender.com
+  - url: http://localhost:8000
     description: AI Service (FastAPI)
 
 paths:
   # --- Backend Service (Express.js) ---
   /getMLDetails:
     get:
+      tags: [Backend]
       summary: Retrieve ML model details
+      description: Fetches metadata about the currently deployed machine learning models.
       responses:
         '200':
           description: OK
@@ -22,11 +24,13 @@ paths:
               schema:
                 type: object
                 properties:
-                  data: { type: object }
+                  data: { $ref: '#/components/schemas/MLDetailsData' }
                   ok: { type: boolean }
   /getData:
     get:
+      tags: [Backend]
       summary: Retrieve sensor data
+      description: Fetches raw sensor readings.
       responses:
         '200':
           description: OK
@@ -35,11 +39,13 @@ paths:
               schema:
                 type: object
                 properties:
-                  data: { type: array, items: { type: object } }
+                  data: { type: array, items: { $ref: '#/components/schemas/SensorReading' } }
                   ok: { type: boolean }
   /archives:
     get:
+      tags: [Backend]
       summary: Retrieve archived sensor data
+      description: Fetches historical sensor readings.
       responses:
         '200':
           description: OK
@@ -48,11 +54,13 @@ paths:
               schema:
                 type: object
                 properties:
-                  data: { type: array, items: { type: object } }
+                  data: { type: array, items: { $ref: '#/components/schemas/SensorReading' } }
                   ok: { type: boolean }
   /getHeartbeat:
     get:
+      tags: [Backend]
       summary: Get system heartbeat/statistics
+      description: Returns latest system performance statistics.
       responses:
         '200':
           description: OK
@@ -61,34 +69,33 @@ paths:
               schema:
                 type: object
                 properties:
-                  data: { type: object }
+                  data: { $ref: '#/components/schemas/HeartbeatData' }
                   ok: { type: boolean }
   /checkHeartbeat:
     post:
-      summary: Trigger heartbeat calculation and model update
-      security:
-        - BearerAuth: []
+      tags: [Backend]
+      summary: Trigger heartbeat calculation
+      description: Calculates system metrics and updates database.
       responses:
         '200':
           description: OK
           content:
             application/json:
-              schema:
-                type: object
-                properties:
-                  data: { type: array, items: { type: object } }
-                  ok: { type: boolean }
+              schema: { $ref: '#/components/schemas/ApiResponse' }
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
   /predict:
     post:
+      tags: [Backend]
       summary: Proxy endpoint to trigger AI prediction
+      description: Proxies a prediction request to the AI Service.
       requestBody:
         content:
           application/json:
-            schema:
-              type: object
-              properties:
-                type: { type: string }
-                features: { type: array, items: { type: number } }
+            schema: { $ref: '#/components/schemas/PredictionRequest' }
       responses:
         '200':
           description: OK
@@ -103,9 +110,9 @@ paths:
   # --- AI Service (FastAPI) ---
   /retrain:
     post:
+      tags: [AI]
       summary: Retrain AI models
-      security:
-        - BearerAuth: []
+      description: Triggers a training cycle for the ML models.
       responses:
         '200':
           description: OK
@@ -117,15 +124,13 @@ paths:
                   message: { type: string }
   /predict_ai:
     post:
+      tags: [AI]
       summary: Direct AI prediction endpoint
+      description: Calculates a prediction using the active models.
       requestBody:
         content:
           application/json:
-            schema:
-              type: object
-              properties:
-                type: { type: string }
-                features: { type: array, items: { type: number } }
+            schema: { $ref: '#/components/schemas/PredictionRequest' }
       responses:
         '200':
           description: OK
@@ -137,9 +142,57 @@ paths:
                   prediction: { type: number }
 
 components:
-  securitySchemes:
-    BearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
-
+  schemas:
+    ApiResponse:
+      type: object
+      properties:
+        ok: { type: boolean }
+    ErrorResponse:
+      type: object
+      properties:
+        ok: { type: boolean, example: false }
+        error: { type: string }
+    SensorReading:
+      type: object
+      properties:
+        id: { type: integer }
+        created_at: { type: string, format: date-time }
+        expiry_date: { type: string, format: date-time }
+        humidity: { type: number }
+        pressure: { type: number }
+        temperature: { type: number }
+        light_intensity: { type: number }
+        voc_index: { type: number }
+    HeartbeatData:
+      type: object
+      properties:
+        avg: { type: number }
+        max: { type: number }
+        min: { type: number }
+        std: { type: number }
+        count: { type: integer }
+        median: { type: number }
+    MLDetailsData:
+      type: object
+      properties:
+        length: { type: integer }
+        version: { type: integer }
+        humidity: { $ref: '#/components/schemas/MLMetrics' }
+        pressure: { $ref: '#/components/schemas/MLMetrics' }
+        temperature: { $ref: '#/components/schemas/MLMetrics' }
+        light_intensity: { $ref: '#/components/schemas/MLMetrics' }
+    MLMetrics:
+      type: object
+      properties:
+        R2: { type: string }
+        MAE: { type: string }
+        MSE: { type: string }
+        MAPE: { type: string }
+    PredictionRequest:
+      type: object
+      properties:
+        type: { type: string, description: "Model type (e.g., 'pressure')." }
+        features: { type: array, items: { type: number }, description: "Input features array." }
+      example:
+        type: "temperature"
+        features: [25.5, 0.5, 12.0]
