@@ -70,37 +70,46 @@ export default function App() {
   const [pages, setPages] = useState(0);
   const [modelData, setModelData] = useState<null | modelDataType>(null);
   const [heartbeatData, setHeartbeatData] = useState<null | heartbeatDataType>(null);
-  function exportCSV(data:logDataType[]){
-    const keys = ['created_at','expiry_date','humidity','pressure','temperature','light_intensity','voc_index','id']
-    let content = keys.join(",")
-    for(const row of data){
-        let newRow = []
-        for(const key of keys){
-            newRow.push(row[key as keyof logDataType])
-        }
-        content += '\n' + newRow.join(",")
+  function exportCSV(data: logDataType[]) {
+    const keys = [
+      'created_at',
+      'expiry_date',
+      'humidity',
+      'pressure',
+      'temperature',
+      'light_intensity',
+      'voc_index',
+      'id',
+    ];
+    let content = keys.join(',');
+    for (const row of data) {
+      let newRow = [];
+      for (const key of keys) {
+        newRow.push(row[key as keyof logDataType]);
+      }
+      content += '\n' + newRow.join(',');
     }
-    const url = URL.createObjectURL(new Blob([content],{ type: "text/plain;charset=utf-8" }))
-    const download = document.createElement("a")
-    download.href = url
-    download.download = 'iot-weather-station-log-data.csv'
-    document.body.appendChild(download)
-    download.click()
-    document.body.removeChild(download)
-    window.URL.revokeObjectURL(url)
-    return content
+    const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = 'iot-weather-station-log-data.csv';
+    document.body.appendChild(download);
+    download.click();
+    document.body.removeChild(download);
+    window.URL.revokeObjectURL(url);
+    return content;
   }
-  function exportJSON(data:logDataType[]){
-    const content = JSON.stringify(data,null,2)
-    const url = URL.createObjectURL(new Blob([content],{ type: "text/plain;charset=utf-8" }))
-    const download = document.createElement("a")
-    download.href = url
-    download.download = 'iot-weather-station-log-data.json'
-    document.body.appendChild(download)
-    download.click()
-    document.body.removeChild(download)
-    window.URL.revokeObjectURL(url)
-    return content
+  function exportJSON(data: logDataType[]) {
+    const content = JSON.stringify(data, null, 2);
+    const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = 'iot-weather-station-log-data.json';
+    document.body.appendChild(download);
+    download.click();
+    document.body.removeChild(download);
+    window.URL.revokeObjectURL(url);
+    return content;
   }
   async function getHeartbeatData() {
     try {

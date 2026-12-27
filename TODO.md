@@ -17,11 +17,12 @@ supabse.range
 ## 🏗️ DevOps & CI/CD
 
 - [ ] **Containerization**: Create `Dockerfile` and `docker-compose.yml` for simplified environment management.
-csv json export
-themes dark lighjty
-revamp about etc in frontend
-dimensions of case
-graph for interval delay
+      csv json export
+      themes dark lighjty
+      revamp about etc in frontend
+      dimensions of case
+      graph for interval delay
+
 ---
 
 ## ✅ Completed
