@@ -28,11 +28,10 @@ app.use(
 );
 app.use(helmet());
 app.get('/getMLDetails', async (req: Request, res: Response<responseType>) => {
-  const { data, error } = await supabase.from('plantmodeldata').select('*');
+  const { data, error } = await supabase.from('plantmodeldata').select('*').eq("id",1);
   if (error === null) {
-    return res.json({ data: data, ok: true });
+    return res.json({ data: data[0].data, ok: true });
   } else {
-    console.error(error);
     return res.json({ data: [], ok: false });
   }
 });

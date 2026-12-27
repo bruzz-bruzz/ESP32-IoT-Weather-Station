@@ -79,7 +79,7 @@ export default function App() {
   async function getModelData() {
     try {
       const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getMLDetails`);
-      setModelData(res.data.data[0].data);
+      setModelData(res.data);
     } catch (e) {}
   }
   function getModelDataByKey(data: modelDataType, key: modelNames): metricsDictType {
@@ -270,6 +270,12 @@ export default function App() {
               onClick={() => setDataType('Predict')}
             >
               Predict
+            </button>
+            <button
+              className="m-2 text-center bg-[#f4f8f5] p-2 hover:cursor-pointer"
+              onClick={() => setDataType('Status')}
+            >
+              Status
             </button>
           </div>
         </div>
