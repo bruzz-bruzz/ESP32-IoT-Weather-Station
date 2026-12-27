@@ -112,7 +112,7 @@ app.post('/checkHeartbeat', async (req: Request, res: Response<responseType>) =>
     const { error } = await supabase
       .from('plantmodeldata')
       .update({
-        data: { avg: avg, max: max, min: min, std: std, count: data.length, median: median },
+        data: { avg: avg, max: max, min: min, std: std, count: data.length - 1, median: median },
       })
       .eq('id', 2);
     if (error) {

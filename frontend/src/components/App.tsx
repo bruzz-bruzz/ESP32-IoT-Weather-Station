@@ -73,13 +73,13 @@ export default function App() {
   async function getHeartbeatData() {
     try {
       const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getHeartbeat`);
-      setHeartbeatData(res.data);
+      setHeartbeatData(res.data.data);
     } catch (e) {}
   }
   async function getModelData() {
     try {
       const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getMLDetails`);
-      setModelData(res.data);
+      setModelData(res.data.data);
     } catch (e) {}
   }
   function getModelDataByKey(data: modelDataType, key: modelNames): metricsDictType {
@@ -252,7 +252,7 @@ export default function App() {
           <span className="rounded-md bg-[#e9f4ef] px-2.5 py-1.5 text-[0.78rem] font-bold text-[#19706a]">
             {logData.length} records
           </span>
-          <div className="grid grid-cols-3">
+          <div className="grid grid-cols-4">
             <button
               className="m-2 text-center bg-[#f4f8f5] p-2 hover:cursor-pointer"
               onClick={() => setDataType('Table')}
@@ -521,7 +521,7 @@ export default function App() {
                             {Number(
                               getModelDataByKey(
                                 modelData,
-                                val as 'temperature' | 'pressure' | 'humidity' | 'light_intensity',
+                                val as modelNames,
                               )['R2'],
                             ).toFixed(3)}
                           </span>
@@ -532,8 +532,8 @@ export default function App() {
                             {Number(
                               getModelDataByKey(
                                 modelData,
-                                val as 'temperature' | 'pressure' | 'humidity' | 'light_intensity',
-                              )['R2'],
+                                val as modelNames,
+                              )['MAE'],
                             ).toFixed(3)}
                           </span>
                         </p>
@@ -543,8 +543,8 @@ export default function App() {
                             {Number(
                               getModelDataByKey(
                                 modelData,
-                                val as 'temperature' | 'pressure' | 'humidity' | 'light_intensity',
-                              )['R2'],
+                                val as modelNames,
+                              )['MSE'],
                             ).toFixed(3)}
                           </span>
                         </p>
@@ -554,8 +554,8 @@ export default function App() {
                             {Number(
                               getModelDataByKey(
                                 modelData,
-                                val as 'temperature' | 'pressure' | 'humidity' | 'light_intensity',
-                              )['R2'],
+                                val as modelNames,
+                              )['MAPE'],
                             ).toFixed(3)}
                           </span>
                         </p>
