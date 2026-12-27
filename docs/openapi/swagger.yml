@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: IoT Weather Station API
+  description: Combined API for backend data and AI forecasting services.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Backend Service (Express.js)
+  - url: http://localhost:8000
+    description: AI Service (FastAPI)
+
+paths:
+  # --- Backend Service (Express.js) ---
+  /getMLDetails:
+    get:
+      summary: Retrieve ML model details
+  /getData:
+    get:
+      summary: Retrieve sensor data
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 1000 }
+  /archives:
+    get:
+      summary: Retrieve archived sensor data
+  /getHeartbeat:
+    get:
+      summary: Get system heartbeat/statistics
+  /checkHeartbeat:
+    post:
+      summary: Trigger heartbeat calculation and model update
+      security:
+        - BearerAuth: []
+  /predict:
+    post:
+      summary: Proxy endpoint to trigger AI prediction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type: { type: string }
+                features: { type: array, items: { type: number } }
+
+  # --- AI Service (FastAPI) ---
+  /retrain:
+    post:
+      summary: Retrain AI models
+      security:
+        - BearerAuth: []
+  /predict_ai:
+    post:
+      summary: Direct AI prediction endpoint
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type: { type: string }
+                features: { type: array, items: { type: number } }
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
