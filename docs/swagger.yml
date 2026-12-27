@@ -14,24 +14,70 @@ paths:
   /getMLDetails:
     get:
       summary: Retrieve ML model details
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: object }
+                  ok: { type: boolean }
   /getData:
     get:
       summary: Retrieve sensor data
-      parameters:
-        - name: limit
-          in: query
-          schema: { type: integer, default: 1000 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { type: object } }
+                  ok: { type: boolean }
   /archives:
     get:
       summary: Retrieve archived sensor data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { type: object } }
+                  ok: { type: boolean }
   /getHeartbeat:
     get:
       summary: Get system heartbeat/statistics
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: object }
+                  ok: { type: boolean }
   /checkHeartbeat:
     post:
       summary: Trigger heartbeat calculation and model update
       security:
         - BearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array }
+                  ok: { type: boolean }
   /predict:
     post:
       summary: Proxy endpoint to trigger AI prediction
@@ -43,6 +89,16 @@ paths:
               properties:
                 type: { type: string }
                 features: { type: array, items: { type: number } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: number }
+                  ok: { type: boolean }
 
   # --- AI Service (FastAPI) ---
   /retrain:
@@ -50,6 +106,15 @@ paths:
       summary: Retrain AI models
       security:
         - BearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
   /predict_ai:
     post:
       summary: Direct AI prediction endpoint
@@ -61,6 +126,15 @@ paths:
               properties:
                 type: { type: string }
                 features: { type: array, items: { type: number } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  prediction: { type: number }
 
 components:
   securitySchemes:
