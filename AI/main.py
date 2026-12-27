@@ -9,6 +9,11 @@ from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from slowapi import Limiter
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
+from slowapi.util import get_remote_address
 from getVer import getVer
 from pydantic import BaseModel
 from supabase import create_client
@@ -22,10 +27,16 @@ async def lifespan(app: FastAPI):
     app.state.temperatureModel = joblib.load('models/temperature.pkl')
     app.state.lightIntensityModel = joblib.load('models/light_intensity.pkl')
     yield
+limiter = Limiter(
+    key_func=get_remote_address,
+    default_limits=['100/15minutes']
+)
 url = os.environ.get("supabaseURL")
 key = os.environ.get("supabaseKey")
 supabase = create_client(url, key)
 app = FastAPI(lifespan=lifespan)
+app.state.limiter = limiter
+app.add_middleware(SlowAPIMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[os.environ.get("ORIGIN")],
@@ -64,6 +75,13 @@ def updateModels():
     app.state.humidityModel = joblib.load('models/humidity.pkl')
     app.state.temperatureModel = joblib.load('models/temperature.pkl')
     app.state.lightIntensityModel = joblib.load('models/light_intensity.pkl')
+
+@app.exception_handler(RateLimitExceeded)
+async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
+    return JSONResponse(
+        status_code=429,
+        content={"error": "Too many requests, please try again later."},
+    )
 
 @app.post("/retrain",dependencies=[Depends(verify_api_token)])
 def retrain():
