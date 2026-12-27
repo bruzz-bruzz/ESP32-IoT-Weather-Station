@@ -7,8 +7,8 @@ import numpy as np
 from builder import build
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from getVer import getVer
 from pydantic import BaseModel
 from supabase import create_client

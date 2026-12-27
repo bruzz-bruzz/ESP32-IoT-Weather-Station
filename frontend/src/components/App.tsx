@@ -518,44 +518,32 @@ export default function App() {
                         <p>
                           <span className="text-[#668078]">R²:</span>{' '}
                           <span className="font-mono font-medium">
-                            {Number(
-                              getModelDataByKey(
-                                modelData,
-                                val as modelNames,
-                              )['R2'],
-                            ).toFixed(3)}
+                            {Number(getModelDataByKey(modelData, val as modelNames)['R2']).toFixed(
+                              3,
+                            )}
                           </span>
                         </p>
                         <p>
                           <span className="text-[#668078]">MAE:</span>{' '}
                           <span className="font-mono font-medium">
-                            {Number(
-                              getModelDataByKey(
-                                modelData,
-                                val as modelNames,
-                              )['MAE'],
-                            ).toFixed(3)}
+                            {Number(getModelDataByKey(modelData, val as modelNames)['MAE']).toFixed(
+                              3,
+                            )}
                           </span>
                         </p>
                         <p>
                           <span className="text-[#668078]">MSE:</span>{' '}
                           <span className="font-mono font-medium">
-                            {Number(
-                              getModelDataByKey(
-                                modelData,
-                                val as modelNames,
-                              )['MSE'],
-                            ).toFixed(3)}
+                            {Number(getModelDataByKey(modelData, val as modelNames)['MSE']).toFixed(
+                              3,
+                            )}
                           </span>
                         </p>
                         <p>
                           <span className="text-[#668078]">MAPE:</span>{' '}
                           <span className="font-mono font-medium">
                             {Number(
-                              getModelDataByKey(
-                                modelData,
-                                val as modelNames,
-                              )['MAPE'],
+                              getModelDataByKey(modelData, val as modelNames)['MAPE'],
                             ).toFixed(3)}
                           </span>
                         </p>
