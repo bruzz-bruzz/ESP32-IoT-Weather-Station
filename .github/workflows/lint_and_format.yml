@@ -25,6 +25,12 @@ jobs:
         with:
           node-version: "24"
           cache: "npm"
+      
+      - name: Install Python dependencies
+        run: pip install ruff
+      
+      - name: Install Node dependencies
+        run: npm install eslint prettier
 
       - name: Install Node dependencies
         run: npm ci
