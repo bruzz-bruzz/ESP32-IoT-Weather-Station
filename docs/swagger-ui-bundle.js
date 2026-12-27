@@ -43138,16 +43138,14 @@
                 $e.createElement("span", { className: "brace-close" }, "}"),
               ),
               fe.size
-                ? fe
-                    .entrySeq()
-                    .map(([s, o]) =>
-                      $e.createElement(Te, {
-                        key: `${s}-${o}`,
-                        propKey: s,
-                        propVal: o,
-                        propClass: "property",
-                      }),
-                    )
+                ? fe.entrySeq().map(([s, o]) =>
+                    $e.createElement(Te, {
+                      key: `${s}-${o}`,
+                      propKey: s,
+                      propVal: o,
+                      propClass: "property",
+                    }),
+                  )
                 : null,
             );
           }
@@ -43216,16 +43214,14 @@
                 },
                 "[",
                 z.size
-                  ? z
-                      .entrySeq()
-                      .map(([s, o]) =>
-                        $e.createElement(ae, {
-                          key: `${s}-${o}`,
-                          propKey: s,
-                          propVal: o,
-                          propClass: "property",
-                        }),
-                      )
+                  ? z.entrySeq().map(([s, o]) =>
+                      $e.createElement(ae, {
+                        key: `${s}-${o}`,
+                        propKey: s,
+                        propVal: o,
+                        propClass: "property",
+                      }),
+                    )
                   : null,
                 L
                   ? $e.createElement(Z, { source: L })
@@ -43351,16 +43347,14 @@
                       ")",
                     ),
                   ie.size
-                    ? ie
-                        .entrySeq()
-                        .map(([s, o]) =>
-                          $e.createElement(de, {
-                            key: `${s}-${o}`,
-                            propKey: s,
-                            propVal: o,
-                            propClass: hs,
-                          }),
-                        )
+                    ? ie.entrySeq().map(([s, o]) =>
+                        $e.createElement(de, {
+                          key: `${s}-${o}`,
+                          propKey: s,
+                          propVal: o,
+                          propClass: hs,
+                        }),
+                      )
                     : null,
                   j && ee.size > 0
                     ? $e.createElement(be, {
@@ -77728,15 +77722,13 @@
                   $e.createElement(
                     "tbody",
                     null,
-                    s
-                      .entrySeq()
-                      .map(([s, o]) =>
-                        $e.createElement(i, {
-                          key: `${s}-${o}`,
-                          xKey: s,
-                          xVal: o,
-                        }),
-                      ),
+                    s.entrySeq().map(([s, o]) =>
+                      $e.createElement(i, {
+                        key: `${s}-${o}`,
+                        xKey: s,
+                        xVal: o,
+                      }),
+                    ),
                   ),
                 ),
               ),
@@ -79207,26 +79199,22 @@
                     })
                   : null,
                 V && et.size
-                  ? et
-                      .entrySeq()
-                      .map(([s, o]) =>
-                        $e.createElement(ae, {
-                          key: `${s}-${o}`,
-                          xKey: s,
-                          xVal: o,
-                        }),
-                      )
+                  ? et.entrySeq().map(([s, o]) =>
+                      $e.createElement(ae, {
+                        key: `${s}-${o}`,
+                        xKey: s,
+                        xVal: o,
+                      }),
+                    )
                   : null,
                 B && tt.size
-                  ? tt
-                      .entrySeq()
-                      .map(([s, o]) =>
-                        $e.createElement(ae, {
-                          key: `${s}-${o}`,
-                          xKey: s,
-                          xVal: o,
-                        }),
-                      )
+                  ? tt.entrySeq().map(([s, o]) =>
+                      $e.createElement(ae, {
+                        key: `${s}-${o}`,
+                        xKey: s,
+                        xVal: o,
+                      }),
+                    )
                   : null,
               ),
             );
@@ -88787,15 +88775,13 @@
                                     ")",
                                   ),
                                 de && ie.size
-                                  ? ie
-                                      .entrySeq()
-                                      .map(([s, i]) =>
-                                        $e.createElement(o, {
-                                          key: `${s}-${i}`,
-                                          xKey: s,
-                                          xVal: i,
-                                        }),
-                                      )
+                                  ? ie.entrySeq().map(([s, i]) =>
+                                      $e.createElement(o, {
+                                        key: `${s}-${i}`,
+                                        xKey: s,
+                                        xVal: i,
+                                      }),
+                                    )
                                   : null,
                               ),
                               $e.createElement(
@@ -89025,19 +89011,17 @@
                               ? $e.createElement(
                                   "select",
                                   { "data-variable": s, onChange: j },
-                                  i
-                                    .get("enum")
-                                    .map((i) =>
-                                      $e.createElement(
-                                        "option",
-                                        {
-                                          selected: i === u(o, s),
-                                          key: i,
-                                          value: i,
-                                        },
-                                        i,
-                                      ),
+                                  i.get("enum").map((i) =>
+                                    $e.createElement(
+                                      "option",
+                                      {
+                                        selected: i === u(o, s),
+                                        key: i,
+                                        value: i,
+                                      },
+                                      i,
                                     ),
+                                  ),
                                 )
                               : $e.createElement("input", {
                                   type: "text",
