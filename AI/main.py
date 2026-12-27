@@ -8,6 +8,7 @@ from builder import build
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.middleware.cors import CORSMiddleware
 from getVer import getVer
 from pydantic import BaseModel
 from supabase import create_client
@@ -25,6 +26,13 @@ url = os.environ.get("supabaseURL")
 key = os.environ.get("supabaseKey")
 supabase = create_client(url, key)
 app = FastAPI(lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[os.environ.get("ORIGIN")],
+    allow_credentials=True,
+    allow_methods=['*'],
+    allow_headers=['*']
+)
 security = HTTPBearer()
 EXPECTED_API_TOKEN = os.environ.get("API_TOKEN")
 

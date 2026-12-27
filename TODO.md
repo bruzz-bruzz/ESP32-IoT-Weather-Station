@@ -7,3 +7,5 @@ expand models( time series, use other features such as pressures too)
 tests?
 
 cors for AI backend
+
+add severity levels of interval delay
