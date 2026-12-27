@@ -56,9 +56,7 @@ jobs:
             --no-color || true
 
       - name: Auto-fix Ruff lint issues
-        uses: astral-sh/ruff-action@v4.1.0
-        with:
-          args: "check --fix"
+        run: ruff check . --fix
 
       - name: Format Python files with Ruff
         uses: astral-sh/ruff-action@v4.1.0
