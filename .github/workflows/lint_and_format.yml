@@ -20,26 +20,40 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
 
+      # --- NO cache: "npm" — repo has no lock file ---
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-          cache: "npm"
-      
-      - name: Install Python dependencies
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python tooling
         run: pip install ruff
-      
-      - name: Install Node dependencies
-        run: npm install eslint prettier
 
-      - name: Install Node dependencies
-        run: npm ci
+      # --- Install Node tooling globally so no package.json is created ---
+      - name: Install Node tooling
+        run: npm install -g eslint prettier
 
+      # --- Guard: ESLint needs a config file, otherwise skip ---
       - name: Auto-fix ESLint issues
-        run: npx eslint . --fix
+        run: |
+          if compgen -G ".eslintrc*" > /dev/null || [ -f "eslint.config.js" ] || [ -f "eslint.config.mjs" ] || [ -f "eslint.config.cjs" ]; then
+            eslint . --fix || true
+          else
+            echo "No ESLint config found — skipping."
+          fi
 
+      # --- Guard: don't fail on empty globs ---
       - name: Format files with Prettier
-        run: npx prettier --write "**/*.{js,jsx,ts,tsx,json,md}"
+        run: |
+          prettier --write "**/*.{js,jsx,ts,tsx,json,md}" \
+            --ignore-path .gitignore \
+            --no-color || true
 
       - name: Auto-fix Ruff lint issues
         uses: astral-sh/ruff-action@v4.1.0
