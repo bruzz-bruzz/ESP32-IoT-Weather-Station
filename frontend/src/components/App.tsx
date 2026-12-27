@@ -70,6 +70,38 @@ export default function App() {
   const [pages, setPages] = useState(0);
   const [modelData, setModelData] = useState<null | modelDataType>(null);
   const [heartbeatData, setHeartbeatData] = useState<null | heartbeatDataType>(null);
+  function exportCSV(data:logDataType[]){
+    const keys = ['created_at','expiry_date','humidity','pressure','temperature','light_intensity','voc_index','id']
+    let content = keys.join(",")
+    for(const row of data){
+        let newRow = []
+        for(const key of keys){
+            newRow.push(row[key as keyof logDataType])
+        }
+        content += '\n' + newRow.join(",")
+    }
+    const url = URL.createObjectURL(new Blob([content],{ type: "text/plain;charset=utf-8" }))
+    const download = document.createElement("a")
+    download.href = url
+    download.download = 'iot-weather-station-log-data.csv'
+    document.body.appendChild(download)
+    download.click()
+    document.body.removeChild(download)
+    window.URL.revokeObjectURL(url)
+    return content
+  }
+  function exportJSON(data:logDataType[]){
+    const content = JSON.stringify(data,null,2)
+    const url = URL.createObjectURL(new Blob([content],{ type: "text/plain;charset=utf-8" }))
+    const download = document.createElement("a")
+    download.href = url
+    download.download = 'iot-weather-station-log-data.json'
+    document.body.appendChild(download)
+    download.click()
+    document.body.removeChild(download)
+    window.URL.revokeObjectURL(url)
+    return content
+  }
   async function getHeartbeatData() {
     try {
       const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getHeartbeat`);
@@ -228,6 +260,22 @@ export default function App() {
             </Link>
           </Link>
         </div>
+        {loading === false && logData.length > 0 && (
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => exportCSV(logData)}
+              className="rounded-md bg-[#e9f4ef] px-3 py-1.5 text-[0.78rem] font-bold text-[#19706a] hover:bg-[#d9ede3] transition-colors"
+            >
+              Download CSV
+            </button>
+            <button
+              onClick={() => exportJSON(logData)}
+              className="rounded-md bg-[#e9f4ef] px-3 py-1.5 text-[0.78rem] font-bold text-[#19706a] hover:bg-[#d9ede3] transition-colors"
+            >
+              Download JSON
+            </button>
+          </div>
+        )}
         <div className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-[#c7ddd5] bg-[#f7fcf8] px-3.5 py-2.5 text-[0.78rem] font-bold text-[#365c58]">
           <span className="size-2 rounded-full bg-[#2da277] shadow-[0_0_0_4px_#d9f0e4]" />
           <span>Updates every 30 minutes</span>
