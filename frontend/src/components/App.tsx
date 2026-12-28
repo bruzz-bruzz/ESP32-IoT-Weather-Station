@@ -3,7 +3,12 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import Github from './Github.tsx';
 import Chart from './Chart.tsx';
+import TypedBarChart from './BarChart.tsx';
 import './App.css';
+type intervalChartDataType = {
+  dates:string[],
+  severity:Record<string,number[]>
+}
 type logDataType = {
   created_at: string;
   expiry_date: string;
@@ -70,6 +75,14 @@ export default function App() {
   const [pages, setPages] = useState(0);
   const [modelData, setModelData] = useState<null | modelDataType>(null);
   const [heartbeatData, setHeartbeatData] = useState<null | heartbeatDataType>(null);
+  const [intervalChartData,setIntervalChartData] = useState<null|intervalChartDataType>(null)
+  async function getIntervalChartData(){
+    try{
+      const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getIntervals`)
+      console.log(res.data.data)
+      setIntervalChartData(res.data.data)
+    }catch(e){}
+  }
   function exportCSV(data: logDataType[]) {
     const keys = [
       'created_at',
@@ -225,6 +238,30 @@ export default function App() {
     };
     return returnData;
   }
+  function constructIntervalGraphData(data:intervalChartDataType){
+    let colorMap:Record<string,string> = {
+      'Low':'rgba(0, 255, 157, 0.5)',
+      'Medium':'rgba(255, 115, 0, 0.5)',
+      'High':'rgba(255, 0, 0, 0.5)'
+    }
+    let dataset = []
+    for(const key of Object.keys(data.severity)){
+      dataset.push(
+        {
+          label:key,
+          data:data.severity[key],
+          borderColor:colorMap[key],
+          backgroundColor:'rgba(75, 192, 192, 0.5)',
+          tension:0.2
+        }
+      )
+    }
+    const returnData = {
+      labels:data.dates,
+      datasets:dataset
+    }
+    return returnData
+  }
   function getAverageForChart() {
     let sum = 0;
     for (let i = 0; i < logData.length; i++) {
@@ -247,6 +284,7 @@ export default function App() {
     return isNaN(sum / logData.length) ? 0 : (sum / logData.length).toFixed(3);
   }
   useEffect(() => {
+    getIntervalChartData()
     getHeartbeatData();
     getModelData();
     loadData();
@@ -453,7 +491,9 @@ export default function App() {
                   <option value={'Pressure'}>Pressure</option>
                   <option value={'Light Intensity'}>Light Intensity</option>
                 </select>
-                <Chart data={constructGraphData()} />
+                <div className="w-full max-w-[800px]">
+                  <Chart title={displayMap[graphType]} data={constructGraphData()} />
+                </div>
                 <div className="m-4 p-4 border rounded-lg bg-[#f4f8f5] flex justify-center items-center flex-col">
                   <h3>Average {displayMap[graphType]}</h3>
                   <p>{getAverageForChart()}</p>
@@ -612,7 +652,7 @@ export default function App() {
             </div>
           </div>
         )}
-        {loading === false && heartbeatData !== null && dataType === 'Status' && (
+        {loading === false && heartbeatData !== null && dataType === 'Status' && intervalChartData !== null && (
           <div className="p-8">
             <div className="mb-6">
               <h3 className="font-serif text-[1.4rem] font-semibold text-[#173042]">
@@ -641,6 +681,10 @@ export default function App() {
                   </p>
                 </div>
               ))}
+            </div>
+            <div>
+              <Chart title="Severity Distribution" data={constructIntervalGraphData(intervalChartData)} />
+              <TypedBarChart data={constructIntervalGraphData(intervalChartData)} />
             </div>
           </div>
         )}

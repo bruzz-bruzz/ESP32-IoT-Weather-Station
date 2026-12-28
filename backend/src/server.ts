@@ -1,6 +1,7 @@
 import express, { Request, Response } from "express";
 import { rateLimit } from "express-rate-limit";
 import { createClient } from "@supabase/supabase-js";
+import getSeverity from './functions/getSeverity'
 import cors from "cors";
 import helmet from "helmet";
 import dotenv from "dotenv";
@@ -67,6 +68,45 @@ app.get("/getHeartbeat", async (req: Request, res: Response<responseType>) => {
   }
   return res.status(200).json({ data: data[0].data, ok: true });
 });
+app.get('/getIntervals',async(req:Request,res:Response<responseType>) => {
+  let dateOrder:string[] = []
+  let sevMap:Record<string,number[]> = {
+    'Low':[],
+    'Medium':[],
+    'High':[]
+  }
+  const normalInterval = process.env.INTERVAL ? Number(process.env.INTERVAL) : 30 * 60
+  const { data, error } = await supabase
+      .from("sensor")
+      .select("*")
+      .order("created_at", { ascending: true });
+    if (error !== null) {
+      return res.status(500).json({ data: [], ok: false });
+    }
+  for (let i = 0; i < data.length - 1; i++) {
+      let int = Math.round(
+        (Number(new Date(data[i + 1].created_at)) -
+          Number(new Date(data[i].created_at))) /
+          1000,
+      );
+      let low = 0
+      let med = 0
+      let high = 0
+      let sev = getSeverity(normalInterval,int)
+      if(sev === 'Low'){
+        low = int
+      } else if(sev == 'Medium'){
+        med = int
+      } else if(sev === 'High'){
+        high = int
+      }
+      sevMap['Low'].push(low)
+      sevMap['Medium'].push(med)
+      sevMap['High'].push(high)
+      dateOrder.push(data[i + 1].created_at)
+    }
+  return res.status(200).json({data:{dates:dateOrder,severity:sevMap},ok:true})
+})
 app.post(
   "/checkHeartbeat",
   async (req: Request, res: Response<responseType>) => {
