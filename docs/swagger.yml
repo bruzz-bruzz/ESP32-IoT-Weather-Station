@@ -71,6 +71,28 @@ paths:
                 properties:
                   data: { $ref: '#/components/schemas/HeartbeatData' }
                   ok: { type: boolean }
+   /getIntervals:
+     get:
+       tags: [Backend]
+       summary: Get logging intervals
+       description: Returns processed severity-based logging interval data.
+       responses:
+         '200':
+           description: OK
+           content:
+             application/json:
+               schema:
+                 type: object
+                 properties:
+                   data:
+                     type: object
+                     properties:
+                       dates: { type: array, items: { type: string } }
+                       severity: 
+                         type: object
+                         additionalProperties: { type: array, items: { type: number } }
+                   ok: { type: boolean }
+
   /checkHeartbeat:
     post:
       tags: [Backend]

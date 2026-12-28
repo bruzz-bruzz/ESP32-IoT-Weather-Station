@@ -18,7 +18,6 @@ supabse.range
 
 - [ ] **Containerization**: Create `Dockerfile` and `docker-compose.yml` for simplified environment management.
 
-      themes dark lighjty
       revamp about etc in frontend
       dimensions of case
 
