@@ -4,10 +4,10 @@ import App from './components/App.tsx';
 import About from './components/About.tsx';
 
 createRoot(document.getElementById('root')!).render(
-      <BrowserRouter>
-        <Routes>
-          <Route path="/about" element={<About />}></Route>
-          <Route path="/" element={<App />}></Route>
-        </Routes>
-      </BrowserRouter>
+  <BrowserRouter>
+    <Routes>
+      <Route path="/about" element={<About />}></Route>
+      <Route path="/" element={<App />}></Route>
+    </Routes>
+  </BrowserRouter>,
 );

@@ -6,12 +6,12 @@ This document lists all required environment variables for the IoT Weather Stati
 
 ## Backend (`backend/.env`)
 
-| Variable      | Description            | Example                            |
-| :------------ | :--------------------- | :--------------------------------- |
-| `supabaseURL` | Supabase Project URL   | `https://your-project.supabase.co` |
-| `supabaseKey` | Supabase API Key       | `your-supabase-key`                |
+| Variable      | Description            | Example                                                  |
+| :------------ | :--------------------- | :------------------------------------------------------- |
+| `supabaseURL` | Supabase Project URL   | `https://your-project.supabase.co`                       |
+| `supabaseKey` | Supabase API Key       | `your-supabase-key`                                      |
 | `ORIGIN`      | Allowed CORS Origin    | https://bruzz-bruzz.github.io/ESP32-IoT-Weather-Station/ |
-| `AI_URL`      | Prediction Service URL | `http://localhost:8000`            |
+| `AI_URL`      | Prediction Service URL | `http://localhost:8000`                                  |
 
 ## Frontend (`frontend/.env`)
 
