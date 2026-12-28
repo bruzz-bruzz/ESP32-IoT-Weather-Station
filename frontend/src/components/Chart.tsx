@@ -97,9 +97,7 @@ export default function TypedLineGraph({ title, data }: givenData) {
   return (
     <div className="mt-8 rounded-xl border border-[#e4ece8] bg-white p-6 shadow-sm">
       {title && (
-        <h3 className="mb-6 font-serif text-[1.2rem] font-semibold text-[#173042]">
-          {title}
-        </h3>
+        <h3 className="mb-6 font-serif text-[1.2rem] font-semibold text-[#173042]">{title}</h3>
       )}
       <div style={{ width: '100%', height: '350px' }}>
         <Line options={options} data={styledData} />

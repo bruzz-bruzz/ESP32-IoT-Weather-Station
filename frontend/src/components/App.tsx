@@ -6,9 +6,9 @@ import Chart from './Chart.tsx';
 import TypedBarChart from './BarChart.tsx';
 import './App.css';
 type intervalChartDataType = {
-  dates:string[],
-  severity:Record<string,number[]>
-}
+  dates: string[];
+  severity: Record<string, number[]>;
+};
 type logDataType = {
   created_at: string;
   expiry_date: string;
@@ -75,13 +75,13 @@ export default function App() {
   const [pages, setPages] = useState(0);
   const [modelData, setModelData] = useState<null | modelDataType>(null);
   const [heartbeatData, setHeartbeatData] = useState<null | heartbeatDataType>(null);
-  const [intervalChartData,setIntervalChartData] = useState<null|intervalChartDataType>(null)
-  async function getIntervalChartData(){
-    try{
-      const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getIntervals`)
-      console.log(res.data.data)
-      setIntervalChartData(res.data.data)
-    }catch(e){}
+  const [intervalChartData, setIntervalChartData] = useState<null | intervalChartDataType>(null);
+  async function getIntervalChartData() {
+    try {
+      const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/getIntervals`);
+      console.log(res.data.data);
+      setIntervalChartData(res.data.data);
+    } catch (e) {}
   }
   function exportCSV(data: logDataType[]) {
     const keys = [
@@ -238,29 +238,27 @@ export default function App() {
     };
     return returnData;
   }
-  function constructIntervalGraphData(data:intervalChartDataType){
-    let colorMap:Record<string,string> = {
-      'Low':'rgba(0, 255, 157, 0.5)',
-      'Medium':'rgba(255, 115, 0, 0.5)',
-      'High':'rgba(255, 0, 0, 0.5)'
-    }
-    let dataset = []
-    for(const key of Object.keys(data.severity)){
-      dataset.push(
-        {
-          label:key,
-          data:data.severity[key],
-          borderColor:colorMap[key],
-          backgroundColor:'rgba(75, 192, 192, 0.5)',
-          tension:0.2
-        }
-      )
+  function constructIntervalGraphData(data: intervalChartDataType) {
+    let colorMap: Record<string, string> = {
+      Low: 'rgba(0, 255, 157, 0.5)',
+      Medium: 'rgba(255, 115, 0, 0.5)',
+      High: 'rgba(255, 0, 0, 0.5)',
+    };
+    let dataset = [];
+    for (const key of Object.keys(data.severity)) {
+      dataset.push({
+        label: key,
+        data: data.severity[key],
+        borderColor: colorMap[key],
+        backgroundColor: 'rgba(75, 192, 192, 0.5)',
+        tension: 0.2,
+      });
     }
     const returnData = {
-      labels:data.dates,
-      datasets:dataset
-    }
-    return returnData
+      labels: data.dates,
+      datasets: dataset,
+    };
+    return returnData;
   }
   function getAverageForChart() {
     let sum = 0;
@@ -284,7 +282,7 @@ export default function App() {
     return isNaN(sum / logData.length) ? 0 : (sum / logData.length).toFixed(3);
   }
   useEffect(() => {
-    getIntervalChartData()
+    getIntervalChartData();
     getHeartbeatData();
     getModelData();
     loadData();
@@ -652,42 +650,48 @@ export default function App() {
             </div>
           </div>
         )}
-        {loading === false && heartbeatData !== null && dataType === 'Status' && intervalChartData !== null && (
-          <div className="p-8">
-            <div className="mb-6">
-              <h3 className="font-serif text-[1.4rem] font-semibold text-[#173042]">
-                System Heartbeat
-              </h3>
-              <p className="text-[#60746f]">
-                Real-time analysis of logging intervals (in seconds).
-              </p>
+        {loading === false &&
+          heartbeatData !== null &&
+          dataType === 'Status' &&
+          intervalChartData !== null && (
+            <div className="p-8">
+              <div className="mb-6">
+                <h3 className="font-serif text-[1.4rem] font-semibold text-[#173042]">
+                  System Heartbeat
+                </h3>
+                <p className="text-[#60746f]">
+                  Real-time analysis of logging intervals (in seconds).
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+                {['avg', 'max', 'min', 'std', 'median', 'count'].map((val, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-lg border border-[#e4ece8] bg-white p-5 shadow-sm"
+                  >
+                    <p className="text-[0.65rem] font-bold uppercase tracking-wider text-[#668078]">
+                      {heartbeatMetricDict[val as keyof heartbeatDataType]}
+                    </p>
+                    <p className="mt-1 text-xl font-bold text-[#19706a]">
+                      {typeof heartbeatData[val as keyof heartbeatDataType] === 'number'
+                        ? Number(heartbeatData[val as keyof heartbeatDataType]).toFixed(3)
+                        : heartbeatData[val as keyof heartbeatDataType]}
+                      {val !== 'count' && (
+                        <span className="ml-1 text-sm font-normal text-[#60746f]">s</span>
+                      )}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <Chart
+                  title="Severity Distribution"
+                  data={constructIntervalGraphData(intervalChartData)}
+                />
+                <TypedBarChart data={constructIntervalGraphData(intervalChartData)} />
+              </div>
             </div>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-              {['avg', 'max', 'min', 'std', 'median', 'count'].map((val, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-lg border border-[#e4ece8] bg-white p-5 shadow-sm"
-                >
-                  <p className="text-[0.65rem] font-bold uppercase tracking-wider text-[#668078]">
-                    {heartbeatMetricDict[val as keyof heartbeatDataType]}
-                  </p>
-                  <p className="mt-1 text-xl font-bold text-[#19706a]">
-                    {typeof heartbeatData[val as keyof heartbeatDataType] === 'number'
-                      ? Number(heartbeatData[val as keyof heartbeatDataType]).toFixed(3)
-                      : heartbeatData[val as keyof heartbeatDataType]}
-                    {val !== 'count' && (
-                      <span className="ml-1 text-sm font-normal text-[#60746f]">s</span>
-                    )}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div>
-              <Chart title="Severity Distribution" data={constructIntervalGraphData(intervalChartData)} />
-              <TypedBarChart data={constructIntervalGraphData(intervalChartData)} />
-            </div>
-          </div>
-        )}
+          )}
       </section>
       <Github
         repoURL="https://github.com/bruzz-bruzz/esp32-iot-weather-station-"
