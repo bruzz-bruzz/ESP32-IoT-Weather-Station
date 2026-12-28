@@ -11,7 +11,9 @@ The frontend is hosted at: https://bruzz-bruzz.github.io/ESP32-IoT-Weather-Stati
 The backend is running on port **3000** and serves as the primary communication hub between the hardware, database, and AI service.
 
 ### `GET /getData`
+
 Fetches all sensor readings from the `sensor` table.
+
 - **Response**:
   ```json
   {
@@ -30,23 +32,31 @@ Fetches all sensor readings from the `sensor` table.
   ```
 
 ### `GET /archives`
+
 Fetches all historical sensor records from the `sensorarchive` table.
 
 ### `GET /getMLDetails`
+
 Fetches metadata and performance metrics of the current AI model from the `plantmodeldata` table (ID 1).
 
 ### `GET /getHeartbeat`
+
 Fetches the current system heartbeat statistics from the `plantmodeldata` table (ID 2).
 
 ### `GET /getIntervals`
+
 Calculates and returns severity-based logging intervals for charting.
 
 ### `POST /checkHeartbeat`
+
 Triggered by system monitors to recalculate heartbeat statistics.
+
 - **Header**: `Authorization: Bearer <HEARTBEAT_SECRET>`
 
 ### `POST /predict`
+
 Proxies a prediction request to the AI service.
+
 - **Payload**:
   ```json
   {
@@ -62,7 +72,9 @@ Proxies a prediction request to the AI service.
 The AI service provides ML inference and management endpoints.
 
 ### `POST /predict`
+
 Performs model inference based on input type and features.
+
 - **Payload**:
   ```json
   {
@@ -76,7 +88,8 @@ Performs model inference based on input type and features.
   ```
 
 ### `POST /retrain`
+
 Triggers the model training pipeline.
+
 - **Security**: Requires `Authorization: Bearer <API_TOKEN>` header.
 - **Action**: Retrains models, updates versioning, and pushes metrics to Supabase.
-

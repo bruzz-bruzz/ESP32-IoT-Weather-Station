@@ -12,6 +12,7 @@ The **IoT Weather Station** is an end-to-end environmental monitoring system bri
 ---
 
 ## Core Concept
+
 The system follows a modular pipeline:
 
 1. **Data Acquisition**: Custom ESP32 hardware monitors ambient temperature, humidity, pressure, light, and VOCs.
@@ -24,22 +25,22 @@ The system follows a modular pipeline:
 
 ## System Components
 
-| Component | Description |
-| :--- | :--- |
-| **Hardware** | ESP32-based sensor node optimized for low-power operation. |
-| **Backend** | Node.js + Express API handling data ingestion and authentication. |
-| **AI Engine** | Python/Scikit-learn service for predictive weather modeling. |
-| **Frontend** | React + Vite dashboard. |
+| Component     | Description                                                       |
+| :------------ | :---------------------------------------------------------------- |
+| **Hardware**  | ESP32-based sensor node optimized for low-power operation.        |
+| **Backend**   | Node.js + Express API handling data ingestion and authentication. |
+| **AI Engine** | Python/Scikit-learn service for predictive weather modeling.      |
+| **Frontend**  | React + Vite dashboard.                                           |
 
 ---
 
 ## Technology Stack
 
-*   **Hardware**: ESP32, BMP280, SGP40, DHT11, HW-486.
-*   **Backend**: Node.js, Express, TypeScript, Supabase (PostgreSQL).
-*   **Frontend**: React, Vite, Tailwind CSS, Chart.js, React-cookie.
-*   **Machine Learning**: Python, FastAPI, Scikit-learn, Pandas.
-*   **Infrastructure**: Docker, Vercel, GitHub Actions.
+- **Hardware**: ESP32, BMP280, SGP40, DHT11, HW-486.
+- **Backend**: Node.js, Express, TypeScript, Supabase (PostgreSQL).
+- **Frontend**: React, Vite, Tailwind CSS, Chart.js, React-cookie.
+- **Machine Learning**: Python, FastAPI, Scikit-learn, Pandas.
+- **Infrastructure**: Docker, Vercel, GitHub Actions.
 
 ---
 
@@ -57,6 +58,6 @@ docker-compose up --build
 
 Please consult the docs/ directory for detailed setup:
 
-*   **[API Documentation](docs/API.md)**: Endpoint specifications.
-*   **[Environment Variables](docs/ENVIRONMENT_VARIABLES.md)**: Configuration secrets.
-*   **[Deployment Guide](docs/DEPLOYMENT.md)**: Cloud deployment steps.
+- **[API Documentation](docs/API.md)**: Endpoint specifications.
+- **[Environment Variables](docs/ENVIRONMENT_VARIABLES.md)**: Configuration secrets.
+- **[Deployment Guide](docs/DEPLOYMENT.md)**: Cloud deployment steps.
