@@ -9,3 +9,4 @@ dotenv
 requests
 pandas
 supabase
+slowapi
