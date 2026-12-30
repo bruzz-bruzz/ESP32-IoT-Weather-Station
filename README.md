@@ -37,12 +37,12 @@ The system follows a modular pipeline:
 
 ## System Components
 
-| Component | Description |
-| :--- | :--- |
-| **Hardware** | ESP32-based sensor node optimized for low-power operation. |
-| **Backend** | Node.js + Express API handling data ingestion and authentication. |
-| **AI Engine** | Python/Scikit-learn service for predictive weather modeling. |
-| **Frontend** | React + Vite dashboard. |
+| Component     | Description                                                       |
+| :------------ | :---------------------------------------------------------------- |
+| **Hardware**  | ESP32-based sensor node optimized for low-power operation.        |
+| **Backend**   | Node.js + Express API handling data ingestion and authentication. |
+| **AI Engine** | Python/Scikit-learn service for predictive weather modeling.      |
+| **Frontend**  | React + Vite dashboard.                                           |
 
 ---
 
@@ -58,16 +58,16 @@ The system follows a modular pipeline:
 
 ## Project Structure
 
-\\\	ext
+\\\ ext
 .
-+-- .github/          # GitHub Actions workflows
-+-- AI/               # AI Engine (Python FastAPI/scikit-learn)
-+-- archiver/         # Archival scripts/data
-+-- backend/          # Backend (Node.js/Express/TypeScript)
-+-- docs/             # Documentation
-+-- ESP32/            # Firmware & 3D Prints
-+-- frontend/         # Frontend (React/Vite/Tailwind)
-+-- tests/            # Automated test suite
++-- .github/ # GitHub Actions workflows
++-- AI/ # AI Engine (Python FastAPI/scikit-learn)
++-- archiver/ # Archival scripts/data
++-- backend/ # Backend (Node.js/Express/TypeScript)
++-- docs/ # Documentation
++-- ESP32/ # Firmware & 3D Prints
++-- frontend/ # Frontend (React/Vite/Tailwind)
++-- tests/ # Automated test suite
 +-- docker-compose.yml
 +-- Dockerfile
 +-- README.md
@@ -89,6 +89,6 @@ Please consult the docs/ directory for detailed setup:
 - **[Environment Variables](docs/ENVIRONMENT_VARIABLES.md)**: Configuration secrets.
 - **[Deployment Guide](docs/DEPLOYMENT.md)**: Cloud deployment steps.
 
-## License 
-Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
+## License
 
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.

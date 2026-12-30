@@ -2,7 +2,7 @@ def getData(col):
     import os
     from datetime import datetime
     from zoneinfo import ZoneInfo
-    import json
+
     import numpy as np
     import pandas as pd
     import requests

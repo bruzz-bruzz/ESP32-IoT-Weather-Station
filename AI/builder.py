@@ -1,9 +1,8 @@
 def build():
     import joblib
-    import numpy as np
     from getData import getData
     from sklearn.ensemble import RandomForestRegressor
-    from sklearn.model_selection import train_test_split, KFold, cross_val_score
+    from sklearn.model_selection import KFold, cross_val_score, train_test_split
     metricsDict = {}
     # get metrics
     for col in ['temperature','pressure','humidity','light_intensity']:
