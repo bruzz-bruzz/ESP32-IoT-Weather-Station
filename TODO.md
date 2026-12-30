@@ -20,9 +20,11 @@ supabse.range
 
       revamp about etc in frontend
       dimensions of case
-
+      heartbeat for the rest*(backend etc)
 ---
 
 ## ✅ Completed
 
 - _(Move finished tasks here to track your progress)_
+
+kfold cv

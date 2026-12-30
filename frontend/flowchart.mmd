@@ -3,20 +3,16 @@ config:
   theme: dark
 ---
 graph TD
-    User -->|Views Dashboard| UI[React Dashboard App]
-    
-    subgraph DataVisualizationFlow[Data Visualization Flow]
-        UI -->|On Load/Refresh| FetchLogs[GET /getData]
-        FetchLogs -->|Success| SetState[Set logData, Loading: false]
-        FetchLogs -->|Error| HandleError[Handle Error, Reset State]
-        SetState -->|Process Data| ProcessData[constructGraphData]
-        ProcessData -->|Render| Chart["Render Interactive Charts (Chart.js)"]
+    subgraph FrontendFlow["Frontend Logic Flow"]
+        UI[React Dashboard] --"On Load/Refresh"--> Fetch[GET /getData]
+        Fetch --"Success"--> Parse[Process & Construct Data]
+        Parse --"Render"--> Chart[Chart.js Visualization]
+        UI --"Interaction"--> Predict[Trigger AI Prediction]
     end
-    
-    subgraph PredictionFlow[AI Prediction Flow]
-        UI -->|Select Date/Type & Click Run| TriggerPredict[Trigger getPredictions]
-        TriggerPredict -->|POST /predict| APIPredict[POST /predict]
-        APIPredict -->|Pending| SetLoading[setIsPredicting: true]
-        APIPredict -->|Success| SetResult[Set predictionResponse, isPredicting: false]
-        SetResult -->|Display| UIResult["Display Prediction Result"]
+
+    subgraph PredictionFlow["Prediction Service Flow"]
+        Predict --"POST /predict"--> API[Backend Proxy]
+        API --"Forward to AI"--> AI[FastAPI Service]
+        AI --"Inference"--> Result[Return Prediction]
+        Result --"Update UI"--> UI
     end

@@ -11,6 +11,18 @@ The **IoT Weather Station** is an end-to-end environmental monitoring system bri
 
 ---
 
+## Contents
+
+- [Core Concept](#core-concept)
+- [System Components](#system-components)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Project Resources](#project-resources)
+- [License](#license)
+
+---
+
 ## Core Concept
 
 The system follows a modular pipeline:
@@ -25,12 +37,12 @@ The system follows a modular pipeline:
 
 ## System Components
 
-| Component     | Description                                                       |
-| :------------ | :---------------------------------------------------------------- |
-| **Hardware**  | ESP32-based sensor node optimized for low-power operation.        |
-| **Backend**   | Node.js + Express API handling data ingestion and authentication. |
-| **AI Engine** | Python/Scikit-learn service for predictive weather modeling.      |
-| **Frontend**  | React + Vite dashboard.                                           |
+| Component | Description |
+| :--- | :--- |
+| **Hardware** | ESP32-based sensor node optimized for low-power operation. |
+| **Backend** | Node.js + Express API handling data ingestion and authentication. |
+| **AI Engine** | Python/Scikit-learn service for predictive weather modeling. |
+| **Frontend** | React + Vite dashboard. |
 
 ---
 
@@ -44,15 +56,30 @@ The system follows a modular pipeline:
 
 ---
 
-## Running Locally with Docker
+## Project Structure
+
+\\\	ext
+.
++-- .github/          # GitHub Actions workflows
++-- AI/               # AI Engine (Python FastAPI/scikit-learn)
++-- archiver/         # Archival scripts/data
++-- backend/          # Backend (Node.js/Express/TypeScript)
++-- docs/             # Documentation
++-- ESP32/            # Firmware & 3D Prints
++-- frontend/         # Frontend (React/Vite/Tailwind)
++-- tests/            # Automated test suite
++-- docker-compose.yml
++-- Dockerfile
++-- README.md
+\\\
+
+## Getting Started
 
 You can spin up the entire environment (Frontend, Backend, and AI Service) using Docker Compose:
 
-```bash
+\\\ash
 docker-compose up --build
-```
-
----
+\\\
 
 ## Project Resources
 
@@ -61,3 +88,7 @@ Please consult the docs/ directory for detailed setup:
 - **[API Documentation](docs/API.md)**: Endpoint specifications.
 - **[Environment Variables](docs/ENVIRONMENT_VARIABLES.md)**: Configuration secrets.
 - **[Deployment Guide](docs/DEPLOYMENT.md)**: Cloud deployment steps.
+
+## License 
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
+

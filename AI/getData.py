@@ -2,7 +2,7 @@ def getData(col):
     import os
     from datetime import datetime
     from zoneinfo import ZoneInfo
-
+    import json
     import numpy as np
     import pandas as pd
     import requests
@@ -10,12 +10,15 @@ def getData(col):
     load_dotenv()
     res = requests.get(os.getenv("BACKEND"))
     data = res.json()['data']
+    #with open("data.json",'w') as f:
+    #    f.write(json.dumps(data,indent=2,ensure_ascii=False)) 
+    # ^ are only for if you want to save data locally
     dataframe = {
-            'minute':[],
-            'minutes_since_midnight':[],
-            'hour':[],
-            'target':[]
-        }
+        'minute':[],
+        'minutes_since_midnight':[],
+        'hour':[],
+        'target':[]
+    }
     for row in data:
         dt = row['created_at']
         dt = datetime.fromisoformat(dt.replace("Z",'+00:00'))

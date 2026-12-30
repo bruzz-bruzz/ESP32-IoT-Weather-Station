@@ -47,7 +47,7 @@ type heartbeatDataType = {
 };
 export default function App() {
   const displayMap = {
-    Humidity: 'Humidity (%)',
+    Humidity: 'Humidity (%RH)',
     Temperature: 'Temperature (°C)',
     'VOC Index': 'VOC Index (1-500)',
     Pressure: 'Pressure (hPa)',
@@ -200,7 +200,7 @@ export default function App() {
       labels: labels,
       datasets: [
         {
-          label: 'Humidity (%)',
+          label: 'Humidity (%RH)',
           data: humidity,
           borderColor: 'rgb(75, 192, 192)',
           backgroundColor: 'rgba(75, 192, 192, 0.5)',
@@ -390,7 +390,7 @@ export default function App() {
                       Date
                     </th>
                     <th scope="col" className="px-6 py-4 font-bold">
-                      Humidity <span className="font-normal normal-case text-[#96aaa3]">(%)</span>
+                      Humidity <span className="font-normal normal-case text-[#96aaa3]">(RH%)</span>
                     </th>
                     <th scope="col" className="px-6 py-4 font-bold">
                       Pressure <span className="font-normal normal-case text-[#96aaa3]">(hPa)</span>
@@ -569,7 +569,7 @@ export default function App() {
                             : predictionType === 'Pressure'
                               ? 'hPa'
                               : predictionType === 'Humidity'
-                                ? '%'
+                                ? '%RH'
                                 : 'Lux'}
                         </p>
                       )}

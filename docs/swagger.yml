@@ -90,7 +90,10 @@ paths:
                        dates: { type: array, items: { type: string } }
                        severity: 
                          type: object
-                         additionalProperties: { type: array, items: { type: number } }
+                         properties:
+                           Low: { type: array, items: { type: integer } }
+                           Medium: { type: array, items: { type: integer } }
+                           High: { type: array, items: { type: integer } }
                    ok: { type: boolean }
 
   /checkHeartbeat:

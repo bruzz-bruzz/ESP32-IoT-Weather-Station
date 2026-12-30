@@ -5,13 +5,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import (
-    mean_absolute_error,
-    mean_absolute_percentage_error,
-    r2_score,
-    root_mean_squared_error,
-)
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, KFold, cross_val_score
 
 data = ''
 with open("data.json",'r') as f:
@@ -70,23 +64,20 @@ for col in ['humidity','temperature','pressure','light_intensity']:
         model = RandomForestRegressor(
             n_jobs=-1,
             random_state=42,
-            n_estimators=5000,
+            n_estimators=500,
             max_depth=12,
-            min_samples_split=20,
-            min_samples_leaf=40,
+            min_samples_split=2,
+            min_samples_leaf=1,
         )
+        
     x,y = getData(col)
     x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=42,shuffle=False)
+    kf = KFold(n_splits=5,shuffle=True,random_state=42)
     model.fit(x_train,y_train)
-    pred = model.predict(x_test)
+    scoreArr = ['neg_root_mean_squared_error','r2','neg_mean_absolute_error',"neg_mean_absolute_percentage_error"]
     if col == 'light_intensity':
-        y_test = np.expm1(y_test)
-        pred = np.expm1(pred)
-    MSE = root_mean_squared_error(y_test,pred)
-    R2 = r2_score(y_test,pred)
-    MAE = mean_absolute_error(y_test,pred)
-    MAPE = mean_absolute_percentage_error(y_test,pred)
-    print(f'{col} MODEL MSE: {MSE}')
-    print(f'{col} MODEL R2: {R2}')
-    print(f'{col} MODEL MAE: {MAE}')
-    print(f'{col} MODEL MAPE: {MAPE}')
+        scoreArr.remove("neg_mean_absolute_percentage_error")
+    for score in scoreArr:
+        scores = cross_val_score(model,x_test,y_test,cv=kf,scoring=score)
+        print(f'{col} MODEL {score}: {scores.mean():.2f} (+/- {scores.std():.2f})')
+    #ignore MAPE for light_intensity 
