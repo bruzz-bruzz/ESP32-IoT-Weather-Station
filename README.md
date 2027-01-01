@@ -1,7 +1,10 @@
 # IoT Weather Station
 
-[![Build Status](https://github.com/frkho/iotWeatherStation/actions/workflows/test.yml/badge.svg)](https://github.com/frkho/iotWeatherStation/actions/workflows/test.yml)
-[![Language](https://img.shields.io/badge/language-TypeScript%20%7C%20Python%20%7C%20C%2B%2B-blue)](https://github.com/frkho/iotWeatherStation)
+[![Test](https://github.com/bruzz-bruzz/esp32-iot-weather-station-/actions/workflows/test.yml/badge.svg)](https://github.com/bruzz-bruzz/esp32-iot-weather-station-/actions/workflows/test.yml)
+[![Lint and Format](https://github.com/bruzz-bruzz/esp32-iot-weather-station-/actions/workflows/lint_and_format.yml/badge.svg)](https://github.com/bruzz-bruzz/esp32-iot-weather-station-/actions/workflows/lint_and_format.yml)
+[![Heartbeat](https://github.com/bruzz-bruzz/esp32-iot-weather-station-/actions/workflows/heartbeat.yml/badge.svg)](https://github.com/bruzz-bruzz/esp32-iot-weather-station-/actions/workflows/heartbeat.yml)
+[![Retrain](https://github.com/bruzz-bruzz/esp32-iot-weather-station-/actions/workflows/retrain.yml/badge.svg)](https://github.com/bruzz-bruzz/esp32-iot-weather-station-/actions/workflows/retrain.yml)
+[![Language](https://img.shields.io/badge/language-TypeScript%20%7C%20Python%20%7C%20C%2B%2B-blue)](https://github.com/bruzz-bruzz/esp32-iot-weather-station-)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Docker Ready](https://img.shields.io/badge/docker-supported-blue)](https://docs.docker.com/)
 
