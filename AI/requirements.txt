@@ -4,7 +4,7 @@ pydantic
 joblib
 apscheduler
 numpy
-scikit-learn===1.9.1
+scikit-learn===1.9.0
 dotenv
 requests
 pandas
