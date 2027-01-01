@@ -21,7 +21,7 @@ supabse.range
       revamp about etc in frontend
       dimensions of case
       heartbeat for the rest*(backend etc)
-
+aggregate with plantiot
 ---
 
 ## ✅ Completed

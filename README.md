@@ -1,94 +1,80 @@
 # IoT Weather Station
 
-[Live Demo](https://esp32-iot-weather-station.vercel.app/)
+[![Build Status](https://github.com/frkho/iotWeatherStation/actions/workflows/test.yml/badge.svg)](https://github.com/frkho/iotWeatherStation/actions/workflows/test.yml)
+[![Language](https://img.shields.io/badge/language-TypeScript%20%7C%20Python%20%7C%20C%2B%2B-blue)](https://github.com/frkho/iotWeatherStation)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Docker Ready](https://img.shields.io/badge/docker-supported-blue)](https://docs.docker.com/)
 
-![Build Status](https://img.shields.io/badge/status-active-brightgreen)
-![Language](https://img.shields.io/badge/language-TypeScript%20%7C%20Python%20%7C%20C%2B%2B-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Docker Ready](https://img.shields.io/badge/docker-supported-blue)
+---
 
+## 📸 Overview
 The **IoT Weather Station** is an end-to-end environmental monitoring system bridging physical ESP32 hardware with a cloud-based web architecture. It delivers real-time telemetry, historical analysis, and predictive insights via a modern React dashboard.
 
----
-
-## Contents
-
-- [Core Concept](#core-concept)
-- [System Components](#system-components)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Project Resources](#project-resources)
-- [License](#license)
+| Dashboard Preview | Architecture Diagram |
+| :--- | :--- |
+| ![Dashboard](frontend/src/assets/Demo.jpeg) | ![Architecture](ESP32/flowchart.png) |
 
 ---
 
-## Core Concept
-
-The system follows a modular pipeline:
-
-1. **Data Acquisition**: Custom ESP32 hardware monitors ambient temperature, humidity, pressure, light, and VOCs.
-2. **Connectivity**: Data is transmitted securely to a cloud-based infrastructure.
-3. **Storage**: Supabase (PostgreSQL) acts as the central source of truth for all telemetry.
-4. **Processing & Intelligence**: An integrated AI engine generates weather forecasts from historical data.
-5. **Visualization**: A responsive React/Vite dashboard provides actionable insights.
+## 🚀 Features
+- **Real-time Telemetry**: Live sensor data acquisition (Temp, Humidity, Pressure, VOC, Light).
+- **Predictive AI**: Machine learning engine for weather forecasting.
+- **Historical Insights**: Interactive charts for trend analysis.
+- **Robust Hardware**: ESP32 integration with power-optimized firmware.
+- **Secure Cloud**: Supabase-backed data storage with RLS.
 
 ---
 
-## System Components
+## 🛠 Getting Started
 
-| Component     | Description                                                       |
-| :------------ | :---------------------------------------------------------------- |
-| **Hardware**  | ESP32-based sensor node optimized for low-power operation.        |
-| **Backend**   | Node.js + Express API handling data ingestion and authentication. |
-| **AI Engine** | Python/Scikit-learn service for predictive weather modeling.      |
-| **Frontend**  | React + Vite dashboard.                                           |
+### Prerequisites
+- [Docker](https://www.docker.com/get-started/) and [Docker Compose](https://docs.docker.com/compose/install/).
+- [Arduino IDE](https://www.arduino.cc/en/software) (for flashing ESP32).
+- Node.js (v18+) and Python (3.14+).
+
+### Quick Start (Docker)
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/frkho/iotWeatherStation.git
+   cd iotWeatherStation
+   ```
+2. **Configure Environment**:
+   Copy `.env.example` to `.env` in the root and required subdirectories (see [docs/ENVIRONMENT_VARIABLES.md](docs/ENVIRONMENT_VARIABLES.md)).
+3. **Launch**:
+   ```bash
+   docker-compose up --build
+   ```
+   The dashboard will be available at `http://localhost:5173`.
+
+### ESP32 Firmware
+See the [ESP32/README.md](ESP32/README.md) for detailed wiring diagrams, dependency installation, and flashing instructions.
 
 ---
 
-## Technology Stack
-
-- **Hardware**: ESP32, BMP280, SGP40, DHT11, HW-486.
-- **Backend**: Node.js, Express, TypeScript, Supabase (PostgreSQL).
-- **Frontend**: React, Vite, Tailwind CSS, Chart.js, React-cookie.
-- **Machine Learning**: Python, FastAPI, Scikit-learn, Pandas.
-- **Infrastructure**: Docker, Vercel, GitHub Actions.
+## 🧪 Testing
+Run the automated test suite to ensure system integrity:
+```bash
+pytest tests/test_all.py
+```
+*(Requires `pip install -r requirements.txt` and proper environment variables)*
 
 ---
 
-## Project Structure
+## 📖 Documentation
+- [**API Documentation**](docs/API.md): Full REST API specifications.
+- [**Environment Variables**](docs/ENVIRONMENT_VARIABLES.md): Required secrets and configuration.
+- [**Deployment Guide**](docs/DEPLOYMENT.md): Deployment steps for cloud hosting.
 
-\\\ ext
-.
-+-- .github/ # GitHub Actions workflows
-+-- AI/ # AI Engine (Python FastAPI/scikit-learn)
-+-- archiver/ # Archival scripts/data
-+-- backend/ # Backend (Node.js/Express/TypeScript)
-+-- docs/ # Documentation
-+-- ESP32/ # Firmware & 3D Prints
-+-- frontend/ # Frontend (React/Vite/Tailwind)
-+-- tests/ # Automated test suite
-+-- docker-compose.yml
-+-- Dockerfile
-+-- README.md
-\\\
+---
 
-## Getting Started
+## 🛡 Security & Configuration
+Data is transmitted securely to the Supabase backend. All device interactions are protected via Supabase **Row Level Security (RLS)** and API authentication keys. Ensure your `.env` secrets are never committed to version control.
 
-You can spin up the entire environment (Frontend, Backend, and AI Service) using Docker Compose:
+---
 
-\\\ash
-docker-compose up --build
-\\\
+## 🤝 Contributing
+Contributions are welcome! Please see the [Contributing Guidelines](CONTRIBUTING.md) (if applicable) or open an issue for feature requests.
 
-## Project Resources
-
-Please consult the docs/ directory for detailed setup:
-
-- **[API Documentation](docs/API.md)**: Endpoint specifications.
-- **[Environment Variables](docs/ENVIRONMENT_VARIABLES.md)**: Configuration secrets.
-- **[Deployment Guide](docs/DEPLOYMENT.md)**: Cloud deployment steps.
-
-## License
-
+## 📄 License
 Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
+

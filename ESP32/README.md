@@ -1,18 +1,12 @@
 # ESP32 Firmware
 
-This directory contains the firmware and hardware design documentation for the physical **ESP32 Weather Station** unit, capable of monitoring temperature, humidity, atmospheric pressure, light, and VOCs.
+This directory contains the firmware and hardware design documentation for the physical **ESP32 Weather Station** unit, capable of monitoring temperature, humidity, atmospheric pressure, light, and VOC index.
 
 ---
 
 ## Architecture
 
-![Architecture](flowchart.png)
-
 ```mermaid
----
-config:
-  theme: dark
----
 graph TD
     subgraph Initialization["Startup Phase"]
         B[Wake Up] --> C[Initialize Sensors & WiFi]
@@ -24,11 +18,10 @@ graph TD
     end
 
     subgraph Transmission["Cloud Sync"]
-        E --> F[HTTP POST to Backend API]
-        F -->|Validate/Write| G[(Supabase DB)]
+        E --> F[HTTP POST to Supabase REST API]
     end
 
-    G --> H[Enter Deep Sleep]
+    F --> G[Enter Deep Sleep]
 ```
 
 ## Contents
@@ -37,7 +30,7 @@ graph TD
 - [Pin Mapping](#pin-mapping)
 - [Deployment & Firmware](#deployment--firmware)
 - [Physical Design](#physical-design)
-- [Workflow](#workflow)
+- [Troubleshooting](#troubleshooting)
 - [Documentation](#documentation)
 
 ---
@@ -46,50 +39,77 @@ graph TD
 
 The station utilizes an ESP32 microcontroller with optimized firmware for low-power operation.
 
-- **Sensors**: BMP280, SGP40, DHT11, HW-486.
+- **Sensors**: BMP280 (Temp/Pressure), SGP40 (VOC), DHT11 (Temp/Humidity), HW-486 (Light/LDR).
 - **Power Management**: Advanced deep-sleep cycles are implemented to drastically extend battery life, waking only to record and transmit data.
+
+## Payload Schema
+
+The ESP32 sends the following JSON payload via HTTP POST to the Supabase REST endpoint (`/rest/v1/readings`):
+
+```json
+{
+  "humidity": 45.2,
+  "temperature": 22.5,
+  "pressure": 1013.25,
+  "light_intensity": 150.0,
+  "voc_index": 100
+}
+```
+
+*Note: `light_intensity` represents calculated lux from raw ADC, and `voc_index` is an integer index.*
 
 ## Pin Mapping
 
-The following table summarizes the connections between the sensors and the ESP32 GPIO pins:
+| Sensor     | ESP32 Pin | Function | Notes |
+| :--------- | :-------- | :--- | :--- |
+| **BMP280** | GPIO 21   | SDA | I2C Addr: 0x76/0x77 |
+| **BMP280** | GPIO 22   | SCL | I2C Addr: 0x76/0x77 |
+| **SGP40**  | GPIO 21   | SDA | I2C Addr: 0x59 |
+| **SGP40**  | GPIO 22   | SCL | I2C Addr: 0x59 |
+| **DHT11**  | GPIO 4    | Data | Needs 10k pull-up |
+| **HW-486** | GPIO 34   | Analog | ADC1, 12-bit, 11dB |
 
-| Sensor     | ESP32 Pin | Function      |
-| :--------- | :-------- | :------------ |
-| **BMP280** | GPIO 21   | SDA           |
-| **BMP280** | GPIO 22   | SCL           |
-| **SGP40**  | GPIO 21   | SDA           |
-| **SGP40**  | GPIO 22   | SCL           |
-| **DHT11**  | GPIO 4    | Data          |
-| **HW-486** | GPIO 34   | Analog Output |
+*Note: ESP32 pins are 3.3 V-only. Ensure external pull-ups on I2C lines.*
 
 ## Deployment & Firmware
 
+### Prerequisites
+- **Board**: ESP32 Dev Module
+- **Core**: ESP32 Arduino Core 2.0.17
+- **USB Driver**: CP2102/CH340 (depending on your board)
+- **Libraries**: `ArduinoJson 6.x`, `Adafruit BMP280 Library 2.x`, `Adafruit SGP40 Library`, `DHT sensor library`
+
 ### Setup
+1. **Config**: Rename `config.example.h` to `config.h` and add your `ssid`, `password`, `supabase_url`, and `anon_key`.
+   * **IMPORTANT**: Never commit `config.h` to version control.
+2. **Firmware**: The main code is located at `esp32/weather_station.ino`.
+3. **Sleep**: Adjust `SLEEP_SECONDS` in `config.h` (default 1800s/15m).
 
-1. Open `weather_station.ino` in the Arduino IDE.
-2. Update Wi-Fi credentials (`ssid`, `password`) and Supabase endpoint credentials (`supabase_url`, `anon_key`) in the configuration header.
-3. Flash the firmware to your ESP32 hardware unit.
+### Power Budget
+| State | Current (mA) | Duration |
+| :--- | :--- | :--- |
+| Active (WiFi TX) | ~150-200 | ~3-5s |
+| Deep Sleep | ~0.01 | ~15m |
 
-### Libraries
+*Warning: Add 100–470 µF bulk capacitor across 3V3/GND to prevent brownout during WiFi peaks.*
 
-Required Arduino libraries:
-`Wire.h`, `WiFi.h`, `HTTPClient.h`, `WiFiClient.h`, `ArduinoJson.h`, `DHT.h`, `Adafruit_BMP280.h`, `Adafruit_SGP40.h`.
+## Troubleshooting
 
-## Physical Design
+| Issue | Potential Cause |
+| :--- | :--- |
+| Board not detected | Driver missing / Bad USB cable |
+| Garbage Serial | Baud rate mismatch (use 115200) |
+| Reboot on WiFi | Brownout (Needs bulk capacitor) |
+| HTTP 401 | Invalid `anon_key` or incorrect RLS policy |
+| Sensor data null | Wiring / I2C address mismatch |
 
-- **Enclosure**: STL files for 3D printing a custom, robust enclosure (approx. 6ï¿½7 hour print time).
-- **Schematics**: Refer to `Schematic.png` for complete wiring details.
-
-## Workflow
-
-1. **Wake**: ESP32 wakes from deep sleep.
-2. **Measure**: Initializes and polls onboard sensors.
-3. **Transmit**: Sends data over HTTP POST to the cloud backend.
-4. **Sleep**: Enters low-power deep-sleep mode for the next cycle (default: 15 minutes).
-
----
+## License\n\nDistributed under the MIT License. See [LICENSE](../LICENSE) for more information.\n\n## Limitations
+- No OTA updates.
+- No offline buffering.
+- No TLS pinning.
 
 ## Documentation
-
 - **Root Overview**: Please consult the [root README.md](../README.md) for full project context.
-- **Setup Requirements**: See `../docs/` for specific environment configuration and deployment steps.
+- **Hardware Revision**: v1.2
+- **Maintainer**: [Your Contact]
+- **Last Tested**: 2026-12-31
