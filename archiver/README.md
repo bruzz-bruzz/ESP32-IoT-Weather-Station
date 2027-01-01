@@ -59,6 +59,7 @@ All rows currently in sensor are upserted into sensorarchive with id as the conf
 ## Setup & Usage
 
 ### Configuration
+
 Create an .env file in this directory based on the following:
 
 ```bash
@@ -68,7 +69,8 @@ CRON_SECRET=your-secure-token
 ```
 
 ### Execution
-This service is designed to run automatically via Vercel’s Cron Job infrastructure. To trigger manually for testing:
+
+This service is designed to run automatically via Vercelï¿½s Cron Job infrastructure. To trigger manually for testing:
 
 ```bash
 curl -H "Authorization: Bearer <CRON_SECRET>" https://your-deployed-url.vercel.app/api/updater
@@ -130,19 +132,19 @@ sensorarchive.expiry_date is copied from the source row for traceability and is 
 
 ## Response Codes
 
-|Code|Explanation|
-|---|---|
-|200|Successsful upsert or no data to upsert|
-|401|Unauthorized|
-|405|Method not allowed(GET only)|
-|500|Internal Server Error|
+| Code | Explanation                             |
+| ---- | --------------------------------------- |
+| 200  | Successsful upsert or no data to upsert |
+| 401  | Unauthorized                            |
+| 405  | Method not allowed(GET only)            |
+| 500  | Internal Server Error                   |
 
 ## Key Components
 
 - api/updater.ts: The main serverless function.
-    - Validates the Authorization header against the CRON_SECRET.
-    - Fetches all records from the sensor table.
-    - Performs an upsert (onConflict: id) to the sensorarchive table.
+  - Validates the Authorization header against the CRON_SECRET.
+  - Fetches all records from the sensor table.
+  - Performs an upsert (onConflict: id) to the sensorarchive table.
 
 ---
 

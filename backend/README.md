@@ -69,6 +69,7 @@ Telemetry tables use a default `expiry_date` column (`now + 7 days`), but **this
 - **Data Cleanup**: Use [Supabase Database Webhooks](https://supabase.com/docs/guides/database/webhooks) or Scheduled Functions to execute `DELETE` queries on records where `expiry_date < now()`.
 
 ### `sensor` (Active Data)
+
 Stores raw real-time telemetry.
 
 ```sql
@@ -86,6 +87,7 @@ create table public.sensor (
 ```
 
 ### `sensorarchive` (Long-term Retention)
+
 Designed for historical data aggregation.
 
 ```sql
@@ -103,7 +105,9 @@ create table public.sensorarchive (
 ```
 
 ### `plantmodeldata` (Heartbeat/Stats)
+
 Stores AI model performance and system heartbeat metadata.
+
 - **ID 1**: Current AI model metadata (read by `/getMLDetails`).
 - **ID 2**: Heartbeat stats (updated by `/checkHeartbeat`, read by `/getHeartbeat`).
 
@@ -118,43 +122,50 @@ create table public.plantmodeldata (
 ## Setup & Usage
 
 ### Prerequisites
+
 - Node.js (v20+)
 - `npm`
 
 ### Installation
+
 ```bash
 npm install
 ```
 
 ### Configuration
+
 Create an `.env` file in the `backend/` directory:
 
-| Variable | Required | Description | Example |
-| :--- | :--- | :--- | :--- |
-| `supabaseURL` | Yes | Supabase Project URL | `https://xyz.supabase.co` |
-| `supabaseKey` | Yes | Supabase Anon/Public Key | `eyJ...` |
-| `ORIGIN` | Yes | CORS Allowed Origin | `https://my-app.vercel.app` |
-| `HEARTBEAT` | Yes | Secret token for `/checkHeartbeat` | `secret123` |
-| `INTERVAL` | No | Sensor reporting interval (s) | `1800` |
-| `AI_URL` | No | External AI prediction URL | `https://ai.service.com/` |
+| Variable      | Required | Description                        | Example                     |
+| :------------ | :------- | :--------------------------------- | :-------------------------- |
+| `supabaseURL` | Yes      | Supabase Project URL               | `https://xyz.supabase.co`   |
+| `supabaseKey` | Yes      | Supabase Anon/Public Key           | `eyJ...`                    |
+| `ORIGIN`      | Yes      | CORS Allowed Origin                | `https://my-app.vercel.app` |
+| `HEARTBEAT`   | Yes      | Secret token for `/checkHeartbeat` | `secret123`                 |
+| `INTERVAL`    | No       | Sensor reporting interval (s)      | `1800`                      |
+| `AI_URL`      | No       | External AI prediction URL         | `https://ai.service.com/`   |
 
-**Security Note:** 
+**Security Note:**
+
 - **Anon/Public Key**: The API uses the Anon/Public key for standard operations.
-- **Row Level Security (RLS)**: Enable RLS on all tables. 
+- **Row Level Security (RLS)**: Enable RLS on all tables.
 - **Heartbeat Writes**: The `/checkHeartbeat` endpoint requires a Bearer token. To perform the write operation (ID 2 update), ensure the Supabase policy allows updates by the role assigned to the backend, or switch to the `service_role` key if direct server-side bypass is preferred.
 
 ### Run Instructions
+
 - **Development**: `npm run dev` (starts on port `3000` with `nodemon`)
 - **Production**: `npm run build` then `npm start` (runs the compiled TS)
 
 ### Scripts
-| Script | Description |
-| :--- | :--- |
-| `npm run dev` | Starts server with `nodemon` |
+
+| Script          | Description                      |
+| :-------------- | :------------------------------- |
+| `npm run dev`   | Starts server with `nodemon`     |
 | `npm run build` | Compiles TypeScript into `dist/` |
-| `npm start` | Starts server from `dist/` |
+| `npm start`     | Starts server from `dist/`       |
 
 ## Key Components
+
 - **Read/Proxy Layer**: Facilitates read access to sensor/archive data and proxies AI prediction requests.
 - **Security**:
   - **Helmet**: Secures HTTP headers.
@@ -169,21 +180,23 @@ Create an `.env` file in the `backend/` directory:
 
 **Standard Error Response**: `{"ok": false, "error": "Reason"}`
 
-| Method | Path | Auth | Description | Request Example | Success Response (200) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/getMLDetails` | No | Get ML metadata (ID 1) | - | `{"ok": true, "data": {...}}` |
-| `GET` | `/getData` | No | Get active data | - | `{"ok": true, "data": [...]}` |
-| `GET` | `/archives` | No | Get archive data | - | `{"ok": true, "data": [...]}` |
-| `GET` | `/getHeartbeat` | No | Get heartbeat stats (ID 2) | - | `{"ok": true, "data": {...}}` |
-| `GET` | `/getIntervals` | No | Get analysis | `?limit=100` | `{"ok": true, "data": {"dates": [...], "severity": {...}}}` |
-| `POST` | `/checkHeartbeat` | Yes | Trigger computation | `Authorization: Bearer <TOKEN>` | `{"ok": true, "data": []}` |
-| `POST` | `/predict` | No | AI prediction | `{"type": "plant", "features": [1.2, 0.5]}` | `{"ok": true, "data": "healthy"}` |
+| Method | Path              | Auth | Description                | Request Example                             | Success Response (200)                                      |
+| :----- | :---------------- | :--- | :------------------------- | :------------------------------------------ | :---------------------------------------------------------- |
+| `GET`  | `/getMLDetails`   | No   | Get ML metadata (ID 1)     | -                                           | `{"ok": true, "data": {...}}`                               |
+| `GET`  | `/getData`        | No   | Get active data            | -                                           | `{"ok": true, "data": [...]}`                               |
+| `GET`  | `/archives`       | No   | Get archive data           | -                                           | `{"ok": true, "data": [...]}`                               |
+| `GET`  | `/getHeartbeat`   | No   | Get heartbeat stats (ID 2) | -                                           | `{"ok": true, "data": {...}}`                               |
+| `GET`  | `/getIntervals`   | No   | Get analysis               | `?limit=100`                                | `{"ok": true, "data": {"dates": [...], "severity": {...}}}` |
+| `POST` | `/checkHeartbeat` | Yes  | Trigger computation        | `Authorization: Bearer <TOKEN>`             | `{"ok": true, "data": []}`                                  |
+| `POST` | `/predict`        | No   | AI prediction              | `{"type": "plant", "features": [1.2, 0.5]}` | `{"ok": true, "data": "healthy"}`                           |
 
-*Error Notes:*
+_Error Notes:_
+
 - `429 Too Many Requests`: Rate limit reached.
 - `502 Bad Gateway / 504 Gateway Timeout`: AI Service unreachable.
 - `401 Unauthorized`: Missing/invalid Bearer token for `/checkHeartbeat`.
 
 ## Documentation
+
 - **API Reference**: `../docs/API.md`
 - **Project Overview**: [Root README.md](../README.md)
