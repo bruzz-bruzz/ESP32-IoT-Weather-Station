@@ -54,7 +54,7 @@ def test_ai_endpoints(url):
     elif url[0] == 'POST':
         res = requests.post(f'{os.getenv("AI")}{url[1]}',
             json={
-                'features':[0.0,0.0,0.0],
+                'features':[0.0] * 7,
                 'type':'pressure'
         },
         headers={

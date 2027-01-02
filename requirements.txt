@@ -6,3 +6,5 @@ requests
 scikit-learn==1.9.1
 supabase
 pandas
+catboost
+xgboost

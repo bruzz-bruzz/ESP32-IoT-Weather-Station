@@ -11,3 +11,4 @@ pandas
 supabase
 slowapi
 catboost
+xgboost
