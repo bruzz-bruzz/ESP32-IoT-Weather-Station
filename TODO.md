@@ -28,5 +28,3 @@ aggregate with plantiot
 ## ✅ Completed
 
 - _(Move finished tasks here to track your progress)_
-
-kfold cv

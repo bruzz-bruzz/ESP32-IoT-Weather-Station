@@ -10,3 +10,4 @@ requests
 pandas
 supabase
 slowapi
+catboost
