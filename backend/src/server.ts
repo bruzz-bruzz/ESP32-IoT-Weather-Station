@@ -43,7 +43,10 @@ app.get("/getMLDetails", async (req: Request, res: Response<responseType>) => {
   }
 });
 app.get("/getData", async (req: Request, res: Response<responseType>) => {
-  const { data, error } = await supabase.from("sensor").select("*").order("id",{ascending:true});
+  const { data, error } = await supabase
+    .from("sensor")
+    .select("*")
+    .order("id", { ascending: true });
   if (error === null) {
     return res.json({ data: data, ok: true });
   } else {
