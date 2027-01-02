@@ -14,22 +14,65 @@ def getData(col):
     #    f.write(json.dumps(data,indent=2,ensure_ascii=False)) 
     # ^ are only for if you want to save data locally
     dataframe = {
-        'minute':[],
-        'minutes_since_midnight':[],
-        'hour':[],
-        'target':[]
-    }
+                'sin_time':[],
+                'cos_time':[],
+                'sin_hour':[],
+                'cos_hour':[],
+                'humidity':[],
+                'pressure':[],
+                'temperature':[],
+                'light_intensity':[]
+            }
     for row in data:
         dt = row['created_at']
         dt = datetime.fromisoformat(dt.replace("Z",'+00:00'))
         dt = dt.astimezone(ZoneInfo('Asia/Kuala_Lumpur'))
-        dataframe['minutes_since_midnight'].append(dt.hour * 60 + dt.minute)
-        dataframe['minute'].append(dt.minute)
-        dataframe['hour'].append(dt.hour)
-        dataframe['target'].append(row[col])
-    if col == 'light_intensity':
-        dataframe['target'] = np.log1p(dataframe['target'])
+        dataframe['sin_time'].append(np.sin(2 * np.pi * ((dt.hour * 60) + dt.minute) / 1440))
+        dataframe['cos_time'].append(np.cos(2 * np.pi * ((dt.hour * 60) + dt.minute) / 1440))
+        dataframe['sin_hour'].append(np.sin(2 * np.pi * dt.hour / 24))
+        dataframe['cos_hour'].append(np.cos(2 * np.pi * dt.hour / 24))
+        dataframe['humidity'].append(row['humidity'])
+        dataframe['pressure'].append(row['pressure'])
+        dataframe['temperature'].append(row['temperature'])
+        dataframe['light_intensity'].append(row['light_intensity'])
+            
     dataframe = pd.DataFrame(dataframe)
-    x,y = dataframe, dataframe['target']
-    x = x.drop(columns=['target'])
+    x,y = dataframe, dataframe[col]
+    x = x.drop(columns=[col])
     return x,y, len(data)
+def getDataLocal(col):
+    import json
+    import numpy as np
+    import pandas as pd
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    data = ''
+    with open("data.json",'r') as f:
+        data = json.loads(f.read())
+    dataframe = {
+                    'sin_time':[],
+                    'cos_time':[],
+                    'sin_hour':[],
+                    'cos_hour':[],
+                    'humidity':[],
+                    'pressure':[],
+                    'temperature':[],
+                    'light_intensity':[]
+                }
+    for row in data:
+        dt = row['created_at']
+        dt = datetime.fromisoformat(dt.replace("Z",'+00:00'))
+        dt = dt.astimezone(ZoneInfo('Asia/Kuala_Lumpur'))
+        dataframe['sin_time'].append(np.sin(2 * np.pi * ((dt.hour * 60) + dt.minute) / 1440))
+        dataframe['cos_time'].append(np.cos(2 * np.pi * ((dt.hour * 60) + dt.minute) / 1440))
+        dataframe['sin_hour'].append(np.sin(2 * np.pi * dt.hour / 24))
+        dataframe['cos_hour'].append(np.cos(2 * np.pi * dt.hour / 24))
+        dataframe['humidity'].append(row['humidity'])
+        dataframe['pressure'].append(row['pressure'])
+        dataframe['temperature'].append(row['temperature'])
+        dataframe['light_intensity'].append(row['light_intensity'])
+                
+    dataframe = pd.DataFrame(dataframe)
+    x,y = dataframe, dataframe[col]
+    x = x.drop(columns=[col])
+    return x,y

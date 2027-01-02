@@ -1,76 +1,41 @@
-import json
-from datetime import datetime
-from zoneinfo import ZoneInfo
-
-import numpy as np
-import pandas as pd
+from getData import getDataLocal
+from catboost import CatBoostRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import KFold, cross_val_score, train_test_split
 
-data = ''
-with open("data.json",'r') as f:
-    data = json.loads(f.read())
-def getData(col):
-    dataframe = {
-        'minute':[],
-        'minutes_since_midnight':[],
-        'hour':[],
-        'target':[]
-    }
-    for row in data:
-        dt = row['created_at']
-        dt = datetime.fromisoformat(dt.replace("Z",'+00:00'))
-        dt = dt.astimezone(ZoneInfo('Asia/Kuala_Lumpur'))
-        dataframe['minutes_since_midnight'].append(dt.hour * 60 + dt.minute)
-        dataframe['minute'].append(dt.minute)
-        dataframe['hour'].append(dt.hour)
-        dataframe['target'].append(row[col])
-    if col == 'light_intensity':
-        dataframe['target'] = np.log1p(dataframe['target'])
-    dataframe = pd.DataFrame(dataframe)
-    x,y = dataframe, dataframe['target']
-    x = x.drop(columns=['target'])
-    return x,y
 for col in ['humidity','temperature','pressure','light_intensity']:
     model = ''
     if col == 'humidity':
         model = RandomForestRegressor(
             n_jobs=-1,
             random_state=42,
-            n_estimators=2000,
-            max_depth=8,
-            min_samples_split=10,
-            min_samples_leaf=25,
+            max_depth=12,
+            n_estimators=500
         )
     if col == 'temperature':
-        model = RandomForestRegressor(
-            n_jobs=-1,
+        model = CatBoostRegressor(
             random_state=42,
-            n_estimators=4000,
-            max_depth=12,
-            min_samples_split=10,
-            min_samples_leaf=20,
+            verbose=False,
+            thread_count=-1,
+            depth=12,
+                learning_rate=0.15,
         )
     if col == 'pressure':
-        model = RandomForestRegressor(
-            n_jobs=-1,
+        model = CatBoostRegressor(
             random_state=42,
-            n_estimators=1500,
-            max_depth=10,
-            min_samples_split=5,
-            min_samples_leaf=5,
+            verbose=False,
+            thread_count=-1,
+            depth=12,
+            learning_rate=0.15,
         )
     if col == 'light_intensity':
         model = RandomForestRegressor(
             n_jobs=-1,
             random_state=42,
-            n_estimators=500,
             max_depth=12,
-            min_samples_split=2,
-            min_samples_leaf=1,
+            n_estimators=500
         )
-        
-    x,y = getData(col)
+    x,y = getDataLocal(col)
     x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=42,shuffle=False)
     kf = KFold(n_splits=5,shuffle=True,random_state=42)
     model.fit(x_train,y_train)

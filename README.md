@@ -42,7 +42,7 @@ The **IoT Weather Station** is an end-to-end environmental monitoring system bri
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/frkho/iotWeatherStation.git
+   git clone https://github.com/bruzz-bruzz/ESP32-IoT-Weather-Station.git
    cd iotWeatherStation
    ```
 2. **Configure Environment**:
