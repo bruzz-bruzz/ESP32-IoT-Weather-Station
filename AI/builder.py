@@ -1,7 +1,7 @@
 def build():
     import joblib
-    from getData import getData
     from catboost import CatBoostRegressor
+    from getData import getData
     from sklearn.ensemble import RandomForestRegressor
     from sklearn.model_selection import KFold, cross_val_score, train_test_split
     metricsDict = {}

@@ -51,20 +51,28 @@ app.get("/getData", async (req: Request, res: Response<responseType>) => {
   }
 });
 app.get("/archives", async (req: Request, res: Response<responseType>) => {
-  const pages = 1000
-  let from = 0
-  let fullData = []
-  while(true){
-    const { data, error } = await supabase.from("sensorarchive").select("*").order("id",{ascending:true}).range(from,from + pages - 1);
+  const pages = 1000;
+  let from = 0;
+  let fullData = [];
+  while (true) {
+    const { data, error } = await supabase
+      .from("sensorarchive")
+      .select("*")
+      .order("id", { ascending: true })
+      .range(from, from + pages - 1);
     if (error) {
       return res.json({ data: [], ok: false });
     }
-    if(!data || data.length === 0){break}
-    fullData.push(...data)
-    if(data.length < pages){break}
-    from += pages
+    if (!data || data.length === 0) {
+      break;
+    }
+    fullData.push(...data);
+    if (data.length < pages) {
+      break;
+    }
+    from += pages;
   }
-  return res.json({data:fullData,ok:true})
+  return res.json({ data: fullData, ok: true });
 });
 app.get("/getHeartbeat", async (req: Request, res: Response<responseType>) => {
   const { data, error } = await supabase

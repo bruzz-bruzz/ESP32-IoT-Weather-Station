@@ -1,5 +1,5 @@
-from getData import getDataLocal
 from catboost import CatBoostRegressor
+from getData import getDataLocal
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import KFold, cross_val_score, train_test_split
 

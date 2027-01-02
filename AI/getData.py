@@ -42,10 +42,11 @@ def getData(col):
     return x,y, len(data)
 def getDataLocal(col):
     import json
-    import numpy as np
-    import pandas as pd
     from datetime import datetime
     from zoneinfo import ZoneInfo
+
+    import numpy as np
+    import pandas as pd
     data = ''
     with open("data.json",'r') as f:
         data = json.loads(f.read())
