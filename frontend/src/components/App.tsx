@@ -5,6 +5,7 @@ import Github from './Github.tsx';
 import Chart from './Chart.tsx';
 import TypedBarChart from './BarChart.tsx';
 import './App.css';
+
 type intervalChartDataType = {
   dates: string[];
   severity: Record<string, number[]>;
@@ -61,12 +62,24 @@ export default function App() {
     count: 'Count',
     median: 'Median',
   };
+  const map:Record<string,string> = {
+      'humidity':"Humidity",
+      'pressure':"Pressure",
+      'temperature':"Temperature",
+      'light_intensity':"Light Intensity"
+    }
   const [logData, setLogData] = useState<logDataType[]>([]);
   const [loading, setLoading] = useState(false);
   const [dataType, setDataType] = useState<showDataType>('Graph');
   const [graphType, setGraphType] = useState<chartGraphDataTypes>('Humidity');
   const [currPage, setCurrPage] = useState(0);
   const [predictDay, setPredictDay] = useState<number>(new Date().getTime());
+  const [predictEnvFeatures,setPredictEnvFeatures] = useState<Record<string,number>>({
+    'humidity':70,
+    'pressure':1045,
+    'temperature':35,
+    'light_intensity':10000
+  })
   const [predictionType, setPredictionType] = useState<
     'Temperature' | 'Pressure' | 'Humidity' | 'Light Intensity'
   >('Temperature');
@@ -155,9 +168,18 @@ export default function App() {
   async function getPredictions() {
     const date = new Date(predictDay.valueOf());
     const hour = date.getHours();
-    const minute = date.getMinutes();
-    const minutesSinceMidnight = hour * 60 + minute;
-    getPredictionsWithFeatures([minute, minutesSinceMidnight, hour]);
+    const minute = date.getMinutes()
+    const sin_time = Math.sin(2 * Math.PI * ((hour * 60) + minute) / 1440)
+    const cos_time = Math.cos(2 * Math.PI * ((hour * 60) + minute) / 1440)
+    const sin_hour = Math.sin(2 * Math.PI * hour / 24)
+    const cos_hour = Math.cos(2 * Math.PI * hour / 24)
+    let array = [sin_time,cos_time,sin_hour,cos_hour,predictEnvFeatures.humidity]
+    for(const key of ['humidity','pressure','temperature','light_intensity']){
+      if(map[key] !== predictionType){
+        array.push(predictEnvFeatures[key])
+      }
+    }
+    getPredictionsWithFeatures(array);
   }
   async function getPredictionsWithFeatures(features: number[]) {
     setPredictionResponse(null);
@@ -527,6 +549,27 @@ export default function App() {
                         setPredictDay(new Date(e.target.value).getTime());
                       }}
                     />
+                    {['humidity','pressure','temperature','light_intensity'].map((val,idx)=>(
+                      <div key={idx}>
+                        {map[val] !== predictionType && (
+                          <div>
+                            <label className="font-semibold text-gray-600">{val.replace("_",' ').toUpperCase()} Value:</label>
+                            <input
+                        type="number"
+                        value={predictEnvFeatures[val]}
+                        className="border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-400 outline-none"
+                        onChange={(e) => {
+                          setPredictEnvFeatures((prev)=>({
+                            ...prev,
+                            [val]:Number(e.target.value)
+                          }))
+                        }}
+                      />
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                    <label className="font-semibold text-gray-600"></label>
                   </div>
 
                   <div className="flex flex-col gap-2">
@@ -536,8 +579,7 @@ export default function App() {
                       value={predictionType.toLowerCase()}
                       onChange={(e) => {
                         setPredictionType(
-                          (e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1)) as
-                            'Temperature' | 'Pressure' | 'Humidity',
+                          map[e.target.value] as 'Temperature' | 'Pressure' | 'Humidity' | 'Light Intensity'
                         );
                         setPredictionResponse(null);
                       }}

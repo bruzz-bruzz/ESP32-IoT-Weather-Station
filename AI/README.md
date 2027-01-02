@@ -176,6 +176,94 @@ ORIGIN=http://localhost:3000       # allowed Express API URL in /backend for COR
 
 ---
 
+## Model Comparing
+
+Different regression models are compared to each other to determine the best one to use for each use case. Informative charts are produced from the script and stored in the `/charts` folder. Data is split 80/20 into train/test. 5-fold CV is run on the training set; reported scores are CV mean ± std on train folds. The 20% test set is held out for final evaluation. The metrics include Root Mean Squared Error (RMSE), R-squared (R2), Mean Absolute Error (MAE), and Mean Absolute Percentage Error (MAPE).
+
+### Metric Mapping
+
+| CV Score Name                      | Actual Name |
+| ---------------------------------- | ----------- |
+| neg_root_mean_squared_error        | RMSE        |
+| r2                                 | R2          |
+| neg_mean_absolute_error            | MAE         |
+| neg_mean_absolute_percentage_error | MAPE        |
+
+### Run:
+
+```bash
+python compare.py
+```
+
+### Example Output
+```bash
+humidity/RF neg_root_mean_squared_error: -2.86 (+/- 0.67)
+humidity/RF r2: 0.94 (+/- 0.01)
+humidity/RF neg_mean_absolute_error: -1.96 (+/- 0.36)
+humidity/RF neg_mean_absolute_percentage_error: -0.03 (+/- 0.01)
+humidity/DUM neg_root_mean_squared_error: -12.31 (+/- 1.56)
+humidity/DUM r2: -0.03 (+/- 0.03)
+humidity/DUM neg_mean_absolute_error: -9.83 (+/- 1.15)
+humidity/DUM neg_mean_absolute_percentage_error: -0.13 (+/- 0.02)
+humidity/CAT neg_root_mean_squared_error: -2.82 (+/- 0.75)
+humidity/CAT r2: 0.94 (+/- 0.02)
+humidity/CAT neg_mean_absolute_error: -1.93 (+/- 0.35)
+humidity/CAT neg_mean_absolute_percentage_error: -0.03 (+/- 0.01)
+humidity/XGB neg_root_mean_squared_error: -2.87 (+/- 0.73)
+humidity/XGB r2: 0.94 (+/- 0.02)
+humidity/XGB neg_mean_absolute_error: -1.93 (+/- 0.35)
+humidity/XGB neg_mean_absolute_percentage_error: -0.02 (+/- 0.01)
+temperature/RF neg_root_mean_squared_error: -0.89 (+/- 0.12)
+temperature/RF r2: 0.91 (+/- 0.03)
+temperature/RF neg_mean_absolute_error: -0.69 (+/- 0.08)
+temperature/RF neg_mean_absolute_percentage_error: -0.02 (+/- 0.00)
+temperature/DUM neg_root_mean_squared_error: -3.21 (+/- 0.40)
+temperature/DUM r2: -0.06 (+/- 0.07)
+temperature/DUM neg_mean_absolute_error: -2.49 (+/- 0.23)
+temperature/DUM neg_mean_absolute_percentage_error: -0.08 (+/- 0.01)
+temperature/CAT neg_root_mean_squared_error: -0.93 (+/- 0.14)
+temperature/CAT r2: 0.91 (+/- 0.02)
+temperature/CAT neg_mean_absolute_error: -0.67 (+/- 0.10)
+temperature/CAT neg_mean_absolute_percentage_error: -0.02 (+/- 0.00)
+temperature/XGB neg_root_mean_squared_error: -1.02 (+/- 0.09)
+temperature/XGB r2: 0.89 (+/- 0.03)
+temperature/XGB neg_mean_absolute_error: -0.74 (+/- 0.08)
+temperature/XGB neg_mean_absolute_percentage_error: -0.03 (+/- 0.00)
+pressure/RF neg_root_mean_squared_error: -0.80 (+/- 0.05)
+pressure/RF r2: 0.71 (+/- 0.08)
+pressure/RF neg_mean_absolute_error: -0.60 (+/- 0.05)
+pressure/RF neg_mean_absolute_percentage_error: -0.00 (+/- 0.00)
+pressure/DUM neg_root_mean_squared_error: -1.55 (+/- 0.17)
+pressure/DUM r2: -0.04 (+/- 0.04)
+pressure/DUM neg_mean_absolute_error: -1.25 (+/- 0.12)
+pressure/DUM neg_mean_absolute_percentage_error: -0.00 (+/- 0.00)
+pressure/CAT neg_root_mean_squared_error: -0.75 (+/- 0.04)
+pressure/CAT r2: 0.75 (+/- 0.04)
+pressure/CAT neg_mean_absolute_error: -0.54 (+/- 0.03)
+pressure/CAT neg_mean_absolute_percentage_error: -0.00 (+/- 0.00)
+pressure/XGB neg_root_mean_squared_error: -0.88 (+/- 0.11)
+pressure/XGB r2: 0.64 (+/- 0.15)
+pressure/XGB neg_mean_absolute_error: -0.64 (+/- 0.08)
+pressure/XGB neg_mean_absolute_percentage_error: -0.00 (+/- 0.00)
+light_intensity/RF neg_root_mean_squared_error: -3454.95 (+/- 1620.67)
+light_intensity/RF r2: 0.76 (+/- 0.11)
+light_intensity/RF neg_mean_absolute_error: -1478.00 (+/- 804.50)
+light_intensity/RF neg_mean_absolute_percentage_error: -2226.57 (+/- 2055.41)
+light_intensity/DUM neg_root_mean_squared_error: -7153.76 (+/- 1929.95)
+light_intensity/DUM r2: -0.08 (+/- 0.11)
+light_intensity/DUM neg_mean_absolute_error: -4702.08 (+/- 681.94)
+light_intensity/DUM neg_mean_absolute_percentage_error: -1039456.27 (+/- 214853.73)
+light_intensity/CAT neg_root_mean_squared_error: -3694.60 (+/- 1569.00)
+light_intensity/CAT r2: 0.70 (+/- 0.14)
+light_intensity/CAT neg_mean_absolute_error: -1596.51 (+/- 798.01)
+light_intensity/CAT neg_mean_absolute_percentage_error: -23623.92 (+/- 7061.65)
+light_intensity/XGB neg_root_mean_squared_error: -3672.64 (+/- 1760.46)
+light_intensity/XGB r2: 0.74 (+/- 0.12)
+light_intensity/XGB neg_mean_absolute_error: -1513.21 (+/- 791.03)
+light_intensity/XGB neg_mean_absolute_percentage_error: -3142.52 (+/- 1505.89)
+DATA SAVED TO compareResults.json
+```
+
 ## Metrics Collection
 
 Data is split 80/20 into train/test. 5-fold CV is run on the training set; reported scores are CV mean ± std on train folds. The 20% test set is held out for final evaluation. The metrics include Root Mean Squared Error (RMSE), R-squared (R2), Mean Absolute Error (MAE), and Mean Absolute Percentage Error (MAPE).

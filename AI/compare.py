@@ -1,6 +1,7 @@
 from xgboost import XGBRegressor
 import numpy as np
 import os
+from PIL import Image
 import json
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -102,6 +103,8 @@ for col in ['humidity','temperature','pressure','light_intensity']:
     for model in data[col]:
         for score in scoreArr:
             yVals[score].append(float(data[col][model][score].split(" ")[0]))
+    imgArr = []
+    #create individual charts
     for score in scoreArr:
   
         plt.style.use('seaborn-v0_8-whitegrid')
@@ -157,3 +160,12 @@ for col in ['humidity','temperature','pressure','light_intensity']:
                 facecolor="white",
             )
         plt.close(fig)
+        imgArr.append(Image.open(f"charts/{col}/{score}_comparison_chart.png"))
+    #create combined charts
+    w,h = imgArr[0].size
+    combined = Image.new('RGB', (w * 2, h * 2), 'white')
+    combined.paste(imgArr[0], (0, 0))   
+    combined.paste(imgArr[1], (w, 0))     
+    combined.paste(imgArr[2], (0, h)) 
+    combined.paste(imgArr[3], (w, h))   
+    combined.save(f"charts/{col}/combined_chart.png")
