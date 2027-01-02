@@ -1,10 +1,7 @@
-<<<<<<< HEAD
 from xgboost import XGBRegressor
 import numpy as np
 import os
 from PIL import Image
-=======
->>>>>>> d0cbe44e3d1169df451da4cd756b06bb56a6aebf
 import json
 import os
 

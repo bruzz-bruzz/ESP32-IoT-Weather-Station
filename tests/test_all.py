@@ -25,7 +25,7 @@ def test_models_load(model):
 @pytest.mark.parametrize("model",['humidity','light_intensity','pressure','temperature'])
 def test_models_predict(model):
     m = joblib.load(f"{PAR}/AI/models/{model}.pkl")
-    x = np.zeros((1,m.n_features_in_))
+    x = np.zeros((1,getattr(m, "n_features_in_", 0) or len(m.feature_names_)))
     assert m.predict(x)
 def getAllPy():
     arr = []
