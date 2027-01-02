@@ -1,14 +1,15 @@
-from xgboost import XGBRegressor
-import numpy as np
-import os
 import json
+import os
+
 import matplotlib.pyplot as plt
-import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import KFold, cross_val_score, train_test_split
-from sklearn.dummy import DummyRegressor
 from catboost import CatBoostRegressor
 from getData import getDataLocal
+from sklearn.dummy import DummyRegressor
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import KFold, cross_val_score, train_test_split
+from xgboost import XGBRegressor
+
+
 def saveData(data):
     with open("compareResults.json",'w') as f:
         f.write(json.dumps(data,indent=2))
